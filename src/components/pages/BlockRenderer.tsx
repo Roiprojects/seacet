@@ -17,6 +17,8 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
+  Sparkles,
+  Compass,
 } from "lucide-react";
 import type { PageBlock, ImageItem, InlineLink, FormField } from "@/types";
 import PdfViewerModal from "@/components/documents/PdfViewerModal";
@@ -394,6 +396,7 @@ type EditorialBandGroup = {
   type: "editorial_band";
   paragraphs: Array<Extract<PageBlock, { type: "paragraph" }>>;
   tone: "navy" | "red";
+  headingCtx: string;
 };
 
 type RenderItem =
@@ -692,15 +695,71 @@ function groupBlocksForAlignment(
     gIdx++;
   }
 
-  // Group 2+ consecutive H5/H6 + body runs (POs, PEOs, PSOs, Key Points) into animated Icon Card Grids,
-  // and wrap runs of loose paragraphs in soft tinted editorial bands so pages never look like plain Word docs.
+  // Group 2+ consecutive H5/H6 + body runs OR structured/point-based paragraph runs (POs, PEOs, PSOs, COs, Duties)
+  // into animated Icon Card Grids, and upgrade narrative paragraphs into visual illustrated bands.
   void disableAutoAccordion;
   const enriched: RenderItem[] = [];
   let eIdx = 0;
   let bandToggle = 0;
+  let activeHeadingCtx = "";
+
+  const splitPrefixedPoint = (
+    rawText: string
+  ): { title: string; desc: string } | null => {
+    const t = rawText.trim();
+    // Match explicit academic codes like "PEO1:", "PSO : 1 ...", "CO1:", "Mission 1:", "PO-1:"
+    const codeMatch = t.match(
+      /^((?:Mission|Vision|PEO|PSO|PO|CO|Step|Point|Module|Unit|Rule|Feature)\s*[-:]?\s*\d+)\s*[:.\-–]?\s+([\s\S]+)$/i
+    );
+    if (codeMatch) {
+      return {
+        title: codeMatch[1].replace(/\s*[-:]\s*/g, " ").replace(/\s+/g, " ").trim(),
+        desc: codeMatch[2].trim(),
+      };
+    }
+    // Match numbered point like "1. Apply..."
+    const numMatch = t.match(/^(\d{1,2})\s*[.)]\s+([\s\S]+)$/);
+    if (numMatch) {
+      return {
+        title: `Point ${numMatch[1].padStart(2, "0")}`,
+        desc: numMatch[2].trim(),
+      };
+    }
+    // Match short colon-prefixed label like "Engineering Knowledge: Apply..."
+    const colonMatch = t.match(/^([A-Za-z][A-Za-z0-9\s/&()'-]{2,42}):\s+([\s\S]{15,})$/);
+    if (colonMatch) {
+      return {
+        title: colonMatch[1].trim(),
+        desc: colonMatch[2].trim(),
+      };
+    }
+    return null;
+  };
+
+  const derivePointTitle = (ctx: string, idx: number, text: string): string => {
+    const num = String(idx + 1).padStart(2, "0");
+    if (/\bpeo\b|program.*education/i.test(ctx)) return `PEO ${num}`;
+    if (/\bpso\b|program.*specific/i.test(ctx)) return `PSO ${num}`;
+    if (/\bco\b|\bcos\b|course\s+outcome/i.test(ctx)) return `CO ${num}`;
+    if (/\bpo\b|\bpos\b|program.*outcome/i.test(ctx)) return `PO ${num}`;
+    if (/mission/i.test(ctx)) return `Mission ${num}`;
+    if (/duty|duties|responsibilit|function/i.test(ctx)) return `Responsibility ${num}`;
+    if (/eligib/i.test(ctx)) return `Criteria ${num}`;
+    if (/rule|regulat|anti-ragging/i.test(ctx)) return `Guideline ${num}`;
+    const firstWords = text
+      .replace(/^[^a-zA-Z0-9]+/, "")
+      .split(/\s+/)
+      .slice(0, 3)
+      .join(" ")
+      .replace(/[,:;.]$/, "");
+    return firstWords.length >= 4 ? `${firstWords}…` : `Highlight ${num}`;
+  };
 
   while (eIdx < galleryOut.length) {
     const cur = galleryOut[eIdx];
+    if (cur.type === "heading") {
+      activeHeadingCtx = cur.text;
+    }
 
     // Group H5/H6 + paragraph/list pairs
     if (cur.type === "heading" && cur.level >= 5) {
@@ -731,7 +790,7 @@ function groupBlocksForAlignment(
       }
     }
 
-    // Group standalone regular paragraphs into soft tinted editorial bands
+    // Group standalone regular paragraphs
     if (
       cur.type === "paragraph" &&
       !cur.links?.length &&
@@ -752,10 +811,50 @@ function groupBlocksForAlignment(
         }
         break;
       }
+
+      // Detect whether pRun is structured/point items (PEOs, PSOs, POs, COs, Duties, Short Points)
+      const parsed = pRun.map((p) => splitPrefixedPoint(p.text || ""));
+      const prefixedCount = parsed.filter(Boolean).length;
+      const avgLen =
+        pRun.reduce((sum, p) => sum + (p.text?.length || 0), 0) / pRun.length;
+      const isPointContext =
+        /outcome|objective|\bpo\b|\bpeo\b|\bpso\b|\bco\b|\bcos\b|duty|duties|function|committee|responsibilit|eligib|highlight|feature|facility|rule|guideline|mission|vision|benefit|scope|skill/i.test(
+          activeHeadingCtx
+        );
+
+      const convertToCards =
+        (pRun.length >= 2 && prefixedCount >= Math.ceil(pRun.length * 0.6)) ||
+        (pRun.length >= 3 && isPointContext && avgLen <= 280) ||
+        (pRun.length >= 4 && avgLen <= 200 && pRun.every((p) => (p.text?.length || 0) <= 300));
+
+      if (convertToCards) {
+        enriched.push({
+          type: "outcome_card_grid",
+          items: pRun.map((p, pi) => {
+            const match = parsed[pi];
+            return {
+              title: match
+                ? match.title
+                : derivePointTitle(activeHeadingCtx, pi, p.text || ""),
+              body: [
+                {
+                  type: "paragraph",
+                  text: match ? match.desc : p.text,
+                  links: p.links || [],
+                },
+              ],
+            };
+          }),
+        });
+        eIdx = pScan;
+        continue;
+      }
+
       enriched.push({
         type: "editorial_band",
         paragraphs: pRun,
         tone: bandToggle % 2 === 0 ? "navy" : "red",
+        headingCtx: activeHeadingCtx,
       });
       bandToggle++;
       eIdx = pScan;
@@ -828,8 +927,49 @@ export default function BlockRenderer({
     );
   };
 
+  const quickSections = renderItems
+    .map((item, idx) => {
+      if (item.type === "heading" && item.level <= 3) {
+        return { id: `sec-${idx}`, label: item.text };
+      }
+      if (item.type === "overview_split" && item.heading) {
+        return { id: `sec-${idx}`, label: item.heading };
+      }
+      return null;
+    })
+    .filter((s): s is { id: string; label: string } => Boolean(s));
+
   return (
     <div className="space-y-6">
+      {/* Interactive Section Quick-Jump Bar */}
+      {quickSections.length >= 3 && (
+        <MotionReveal>
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#08387f]/15 bg-gradient-to-r from-[#eef4fc] via-white to-[#fdf2f3] p-3.5 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-[#08387f]">
+              <Compass className="h-3.5 w-3.5 text-[#eb1f22]" />
+              Sections:
+            </span>
+            {quickSections.slice(0, 8).map((sec, si) => {
+              const Icon = getTopicIcon(sec.label);
+              const isNavy = si % 2 === 0;
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all hover:-translate-y-0.5 hover:shadow-xs ${
+                    isNavy
+                      ? "border-[#08387f]/20 bg-white text-[#08387f] hover:bg-[#08387f] hover:text-white"
+                      : "border-[#eb1f22]/20 bg-white text-[#a31d21] hover:bg-[#eb1f22] hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span className="max-w-[200px] truncate">{sec.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </MotionReveal>
+      )}
       {renderItems.map((block, idx) => {
         if (block.type === "heading") {
           lastHeading = block.text;
@@ -952,33 +1092,115 @@ export default function BlockRenderer({
         }
 
         if (block.type === "editorial_band") {
-          const isNavy = block.tone === "navy";
+          const isTechCtx =
+            /engineer|tech|computer|science|lab|research|ai|data|vlsi|cyber|mech|civil|elec/i.test(
+              block.headingCtx || ""
+            );
+          const illustrationSrc = isTechCtx
+            ? "/assets/images/illustrations/engineering-innovation.png"
+            : "/assets/images/illustrations/campus-excellence.png";
+          const BandIcon = getTopicIcon(block.headingCtx || "highlight");
+
+          if (block.paragraphs.length === 1) {
+            const p = block.paragraphs[0];
+            const isNavy = block.tone === "navy";
+            return (
+              <MotionReveal key={idx}>
+                <div
+                  className={`relative my-4 flex items-start gap-4 overflow-hidden rounded-2xl border p-5 shadow-xs sm:p-6 ${
+                    isNavy
+                      ? "border-[#08387f]/20 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#eef4fc] via-white to-[#f6f9fe]"
+                      : "border-[#eb1f22]/20 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff3f4] via-white to-[#fdf2f2]"
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${
+                      isNavy ? "bg-[#08387f]" : "bg-[#eb1f22]"
+                    }`}
+                  >
+                    <BandIcon className="h-5 w-5" />
+                  </span>
+                  <p className="relative z-10 text-[15.5px] leading-[1.8] text-slate-700">
+                    {p.text}
+                  </p>
+                </div>
+              </MotionReveal>
+            );
+          }
+
           return (
             <MotionReveal key={idx}>
-              <div
-                className={`relative my-4 overflow-hidden rounded-2xl border p-5 shadow-2xs sm:p-6 ${
-                  isNavy
-                    ? "border-[#08387f]/18 bg-gradient-to-br from-[#f2f6fd] via-white to-[#eef4fc]"
-                    : "border-[#eb1f22]/18 bg-gradient-to-br from-[#fff5f6] via-white to-[#fdf2f2]"
-                }`}
-              >
-                <div
-                  className={`absolute inset-y-0 left-0 w-1.5 ${
-                    isNavy
-                      ? "bg-gradient-to-b from-[#08387f] to-[#1d5ec4]"
-                      : "bg-gradient-to-b from-[#a31d21] to-[#eb1f22]"
-                  }`}
-                />
-                <img
-                  src="/assets/images/illustrations/academic-crest-motif.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 object-contain opacity-[0.055]"
-                />
-                <div className="relative space-y-3 pl-2 text-[15.5px] leading-[1.8] text-slate-700">
-                  {block.paragraphs.map((p, pi) => (
-                    <p key={pi}>{p.text}</p>
-                  ))}
+              <div className="my-5 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+                {/* Left Narrative Visual Stack */}
+                <div className="space-y-4 lg:col-span-8">
+                  {/* Spotlight Lead Paragraph Card */}
+                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] p-6 text-white shadow-md">
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                      style={{
+                        backgroundImage:
+                          "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                      }}
+                    />
+                    <div className="relative z-10 flex items-start gap-3.5">
+                      <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                        <BandIcon className="h-5 w-5" />
+                      </span>
+                      <p className="text-[15.5px] font-medium leading-[1.8] text-blue-50">
+                        {block.paragraphs[0].text}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Alternating Tinted Highlight Cards for Remaining Paragraphs */}
+                  {block.paragraphs.slice(1).map((p, pi) => {
+                    const isNavySub = pi % 2 === 0;
+                    return (
+                      <div
+                        key={pi}
+                        className={`flex items-start gap-3.5 rounded-2xl border p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-sm sm:p-5 ${
+                          isNavySub
+                            ? "border-[#08387f]/18 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#f3f7fe] to-white"
+                            : "border-[#eb1f22]/18 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff5f6] to-white"
+                        }`}
+                      >
+                        <span
+                          className={`mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white ${
+                            isNavySub ? "bg-[#08387f]" : "bg-[#eb1f22]"
+                          }`}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                        </span>
+                        <p className="text-[15px] leading-[1.75] text-slate-700">
+                          {p.text}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Right Nano Banana Bespoke Visual Showcase */}
+                <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#08387f]/20 bg-gradient-to-br from-[#eef4fc] via-white to-[#fdf2f3] p-6 shadow-sm lg:col-span-4">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08387f]/10 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#08387f]">
+                      <Sparkles className="h-3 w-3 text-[#eb1f22]" />
+                      SEACET Focus
+                    </span>
+                    <span className="h-2 w-2 rounded-full bg-[#eb1f22]" />
+                  </div>
+                  <div className="my-4 flex flex-1 items-center justify-center">
+                    <img
+                      src={illustrationSrc}
+                      alt={block.headingCtx || "SEACET Illustration"}
+                      loading="lazy"
+                      className="max-h-56 w-auto object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                  <div className="border-t border-slate-200/80 pt-3 text-center">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#08387f]">
+                      NAAC B++ &bull; VTU Affiliated
+                    </p>
+                  </div>
                 </div>
               </div>
             </MotionReveal>
@@ -989,7 +1211,10 @@ export default function BlockRenderer({
           const OverviewIcon = getTopicIcon(block.heading);
           return (
             <MotionReveal key={idx}>
-              <div className="relative overflow-hidden rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8">
+              <div
+                id={`sec-${idx}`}
+                className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8"
+              >
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#08387f] via-[#1d5ec4] to-[#eb1f22]" />
                 <img
                   src="/assets/images/illustrations/academic-crest-motif.png"
@@ -1578,7 +1803,10 @@ export default function BlockRenderer({
             if (block.level <= 2) {
               return (
                 <MotionReveal key={idx}>
-                  <div className="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+                  <div
+                    id={`sec-${idx}`}
+                    className="relative mt-6 scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6"
+                  >
                     <div
                       className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
                       style={{
@@ -1601,7 +1829,10 @@ export default function BlockRenderer({
             if (block.level === 3) {
               return (
                 <MotionReveal key={idx}>
-                  <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#08387f]/20 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#edf3fc] via-[#f7fafe] to-white px-5 py-3 shadow-2xs">
+                  <div
+                    id={`sec-${idx}`}
+                    className="mt-5 flex scroll-mt-24 items-center gap-3 rounded-2xl border border-[#08387f]/20 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#edf3fc] via-[#f7fafe] to-white px-5 py-3 shadow-2xs"
+                  >
                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#08387f] text-white shadow-xs">
                       <HeadingIcon className="h-4.5 w-4.5" />
                     </span>
