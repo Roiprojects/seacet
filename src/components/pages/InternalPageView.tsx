@@ -96,12 +96,34 @@ export default function InternalPageView({ page }: { page: PageContent }) {
   const displayHeading = resolvePageHeading(page);
   const useAboutUsLayout = ABOUT_US_SPECIAL_SLUGS.has(page.slug);
 
-  // Check local PDF/DOC references so missing files display "Needs to upload" instead of 404ing
+  // Check local PDF/DOC references so missing files stay on-page cleanly instead of 404ing.
+  // Note: On Vercel, public/assets/mandatory-documents is excluded via .vercelignore and served
+  // via next.config.ts rewrite, so skip local fs.existsSync for mandatory-documents when omitted.
+  const hasMandatoryDocsDir = fs.existsSync(
+    path.join(process.cwd(), "public", "assets", "mandatory-documents")
+  );
+  const KNOWN_MISSING_MANDATORY_DOCS = new Set([
+    "/assets/mandatory-documents/mech/Mech- syllabus-2022-scheme.pdf",
+    "/assets/mandatory-documents/S.E.A-CROWN-FLYER.pdf",
+    "/assets/mandatory-documents/Seminar-Report-BIM-The-Revolutionizing-MEP-Engineering-12-01-2024.pdf",
+    "/assets/mandatory-documents/Nuances-of-writing-research-article .pdf",
+    "/assets/mandatory-documents/Report on swachh S.E.A. .........pdf",
+  ]);
   const missingDocsSet = new Set<string>();
   const checkDocHref = (href?: string) => {
     if (!href || !href.startsWith("/assets/")) return;
     if (!/\.(pdf|doc|docx)$/i.test(href)) return;
-    const cleanRel = decodeURIComponent(href.split("?")[0].split("#")[0]).replace(/^\/+/, "");
+    const cleanHref = href.split("?")[0].split("#")[0];
+    if (
+      !hasMandatoryDocsDir &&
+      cleanHref.startsWith("/assets/mandatory-documents/")
+    ) {
+      if (KNOWN_MISSING_MANDATORY_DOCS.has(cleanHref)) {
+        missingDocsSet.add(href);
+      }
+      return;
+    }
+    const cleanRel = decodeURIComponent(cleanHref).replace(/^\/+/, "");
     const absPath = path.join(process.cwd(), "public", cleanRel);
     if (!fs.existsSync(absPath)) {
       missingDocsSet.add(href);
