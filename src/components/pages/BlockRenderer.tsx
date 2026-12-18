@@ -1,0 +1,1802 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  FileText,
+  Download,
+  Eye,
+  ExternalLink,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Send,
+  CheckCircle2,
+  ZoomIn,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
+import type { PageBlock, ImageItem, InlineLink, FormField } from "@/types";
+import PdfViewerModal from "@/components/documents/PdfViewerModal";
+import {
+  EditorialAccordion,
+  HighlightNotice,
+  StyledList,
+  type ListVariant,
+} from "@/components/pages/InnerPagePrimitives";
+
+function InlineLinkBadge({
+  link,
+  isMissing,
+}: {
+  link: InlineLink;
+  isMissing?: boolean;
+  onPreviewPdf?: (url: string, title: string) => void;
+}) {
+  const isPlaceholderHref =
+    !link.href || link.href.trim() === "#" || link.href.trim() === "";
+  const isActionButtonLabel =
+    /^(download|view|view pdf|click here|read more)$/i.test(
+      (link.label || "").trim()
+    );
+
+  if (isPlaceholderHref || ((link.isPdf || link.href.toLowerCase().endsWith(".pdf")) && isMissing)) {
+    return (
+      <a
+        href="#"
+        className="my-0.5 inline-flex items-center gap-1.5 rounded-lg bg-[#eb1f22] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#08387f]"
+      >
+        <Eye className="h-3.5 w-3.5" />
+        <span>{link.label || "Download"}</span>
+      </a>
+    );
+  }
+
+  if (
+    link.isPdf ||
+    link.href.toLowerCase().endsWith(".pdf") ||
+    isActionButtonLabel
+  ) {
+    return (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="my-0.5 inline-flex items-center gap-1.5 rounded-lg bg-[#eb1f22] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#08387f]"
+      >
+        <Eye className="h-3.5 w-3.5" />
+        <span>{link.label || "View PDF"}</span>
+      </a>
+    );
+  }
+  if (
+    link.external ||
+    link.href.startsWith("http") ||
+    link.href.startsWith("mailto:") ||
+    link.href.startsWith("tel:")
+  ) {
+    return (
+      <a
+        href={link.href}
+        target={link.href.startsWith("http") ? "_blank" : undefined}
+        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        className="inline-flex items-center gap-1 font-semibold text-[#08387f] underline underline-offset-2 transition-colors hover:text-[#eb1f22]"
+      >
+        <span>{link.label}</span>
+        {link.href.startsWith("http") && <ExternalLink className="h-3 w-3" />}
+      </a>
+    );
+  }
+  return (
+    <Link
+      href={link.href}
+      className="font-semibold text-[#08387f] underline underline-offset-2 transition-colors hover:text-[#eb1f22]"
+    >
+      {link.label}
+    </Link>
+  );
+}
+
+function formatFieldLabel(f: FormField, idx: number): string {
+  const raw =
+    f.placeholder ||
+    (f.tag === "select" && f.options[0]) ||
+    f.name ||
+    `Field ${idx + 1}`;
+  return raw.replace(/^enter\s+your\s+/i, "").replace(/\s+here$/i, "").trim();
+}
+
+function DynamicFormBlock({ id, fields }: { id: string; fields: FormField[] }) {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<{
+    loading: boolean;
+    msg: string | null;
+    ok: boolean;
+  }>({
+    loading: false,
+    msg: null,
+    ok: false,
+  });
+
+  const isGrievance =
+    !id.includes("pagecontact") && !id.includes("quote") && id.toLowerCase().includes("grievance");
+  const formHeading = isGrievance
+    ? "Official Grievance Submission"
+    : id.includes("pagecontact")
+    ? "Send Us a Message"
+    : "Admissions & Programme Enquiry";
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus({ loading: true, msg: null, ok: false });
+    try {
+      const action = id.includes("pagecontact")
+        ? "pagecontact"
+        : id.includes("quote")
+        ? "quote"
+        : "grievance";
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, ...values }),
+      });
+      const data = await res.json();
+      setStatus({ loading: false, msg: data.msg, ok: data.status === 1 });
+      if (data.status === 1) setValues({});
+    } catch {
+      setStatus({
+        loading: false,
+        msg: "Unable to submit form. Please call +91 7353945999.",
+        ok: false,
+      });
+    }
+  }
+
+  return (
+    <div className="my-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-md">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Official Admissions & Campus Desk Panel */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#061326] via-[#082556] to-[#08387f] p-7 text-white sm:p-8 lg:col-span-4">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#eb1f22]/20 blur-2xl" />
+
+          <div className="relative z-10 space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#ff6b6d]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Official SEACET Desk</span>
+            </span>
+
+            <h3 className="text-xl font-extrabold leading-snug text-white sm:text-2xl">
+              S.E.A. College of Engineering &amp; Technology
+            </h3>
+            <p className="text-xs leading-relaxed text-blue-100/85 sm:text-sm">
+              Approved by AICTE &bull; Affiliated to VTU, Belagavi &bull; NAAC B++ Accredited
+            </p>
+
+            <div className="space-y-3.5 border-t border-white/15 pt-4 text-xs text-blue-100">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b6d]" />
+                <span>
+                  Ekta Nagar, Basavanapura, Virgo Nagar Post, K.R. Puram,
+                  Bengaluru &ndash; 560049
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0 text-[#ff6b6d]" />
+                <span>+91 7353945999 / 080 25613418</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0 text-[#ff6b6d]" />
+                <span>admissions@seaedu.ac.in</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-6 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-xs backdrop-blur-sm">
+            <p className="font-extrabold uppercase tracking-wider text-[#ff6b6d]">
+              Admissions 2026&ndash;27
+            </p>
+            <p className="mt-0.5 font-semibold text-white">
+              CET Code: E153 &bull; COMED-K: E109
+            </p>
+          </div>
+        </div>
+
+        {/* Right Clean Official Form */}
+        <div className="bg-white p-6 sm:p-8 lg:col-span-8 lg:p-10">
+          <div className="mb-6 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-5 w-1.5 rounded-full bg-[#eb1f22]" />
+              <h3 className="text-xl font-extrabold text-[#08387f] sm:text-2xl">
+                {formHeading}
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+              Please complete the official form below. Fields marked with{" "}
+              <span className="font-bold text-[#eb1f22]">*</span> are required.
+            </p>
+          </div>
+
+          {status.ok && status.msg ? (
+            <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm font-medium text-emerald-800">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <span>{status.msg}</span>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+            >
+              {fields
+                .filter(
+                  (f) =>
+                    f.type !== "submit" &&
+                    f.type !== "button" &&
+                    f.type !== "hidden"
+                )
+                .map((f, idx) => {
+                  const key = f.name || `field_${idx}`;
+                  const label = formatFieldLabel(f, idx);
+                  const isFull = f.tag === "textarea" || fields.length <= 4;
+
+                  if (f.tag === "textarea") {
+                    return (
+                      <div key={key} className="sm:col-span-2">
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#08387f]">
+                          {label}
+                          {f.required && (
+                            <span className="ml-1 text-[#eb1f22]">*</span>
+                          )}
+                        </label>
+                        <textarea
+                          rows={4}
+                          required={f.required}
+                          placeholder={f.placeholder || "Enter your message..."}
+                          value={values[key] || ""}
+                          onChange={(e) =>
+                            setValues({ ...values, [key]: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 transition-all focus:border-[#08387f] focus:bg-white focus:ring-2 focus:ring-[#08387f]/10 focus:outline-none"
+                        />
+                      </div>
+                    );
+                  }
+
+                  if (f.tag === "select") {
+                    return (
+                      <div key={key} className={isFull ? "sm:col-span-2" : ""}>
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#08387f]">
+                          {label}
+                          {f.required && (
+                            <span className="ml-1 text-[#eb1f22]">*</span>
+                          )}
+                        </label>
+                        <select
+                          required={f.required}
+                          value={values[key] || ""}
+                          onChange={(e) =>
+                            setValues({ ...values, [key]: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 transition-all focus:border-[#08387f] focus:bg-white focus:ring-2 focus:ring-[#08387f]/10 focus:outline-none"
+                        >
+                          {f.options.map((opt, oi) => (
+                            <option key={oi} value={oi === 0 ? "" : opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div key={key} className={isFull ? "sm:col-span-2" : ""}>
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#08387f]">
+                        {label}
+                        {f.required && (
+                          <span className="ml-1 text-[#eb1f22]">*</span>
+                        )}
+                      </label>
+                      <input
+                        type={f.type || "text"}
+                        required={f.required}
+                        placeholder={f.placeholder || f.name}
+                        value={values[key] || ""}
+                        onChange={(e) =>
+                          setValues({ ...values, [key]: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 transition-all focus:border-[#08387f] focus:bg-white focus:ring-2 focus:ring-[#08387f]/10 focus:outline-none"
+                      />
+                    </div>
+                  );
+                })}
+
+              <div className="border-t border-slate-100 pt-3 sm:col-span-2">
+                {status.msg && !status.ok && (
+                  <p className="mb-3 text-xs font-semibold text-[#eb1f22]">
+                    {status.msg}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status.loading}
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#08387f] px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#eb1f22] disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" />
+                  <span>{status.loading ? "Submitting..." : "Submit Application"}</span>
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type PairedFeatureGroup = {
+  type: "paired_feature";
+  image: ImageItem;
+  heading: string;
+  body: PageBlock[];
+};
+
+type OverviewSplitGroup = {
+  type: "overview_split";
+  heading: string;
+  body: PageBlock[];
+  image: ImageItem;
+};
+
+type PairedFeatureRowGroup = {
+  type: "paired_feature_row";
+  items: PairedFeatureGroup[];
+};
+
+type PairedFeatureGridGroup = {
+  type: "paired_feature_grid_3";
+  items: PairedFeatureGroup[];
+};
+
+type GalleryGridGroup = {
+  type: "gallery_grid_4";
+  items: ImageItem[];
+};
+
+type TitledImageRowGroup = {
+  type: "titled_image_row";
+  items: Array<{ title: string; image: ImageItem }>;
+};
+
+type AccordionSectionBlock = {
+  title: string;
+  body: PageBlock[];
+};
+
+type AccordionGroup = {
+  type: "accordion_group";
+  sections: AccordionSectionBlock[];
+};
+
+type RenderItem =
+  | PageBlock
+  | PairedFeatureGroup
+  | PairedFeatureRowGroup
+  | PairedFeatureGridGroup
+  | GalleryGridGroup
+  | TitledImageRowGroup
+  | AccordionGroup
+  | OverviewSplitGroup;
+
+function inferListVariant(
+  headingContext: string,
+  items: { text: string; links?: InlineLink[] }[],
+  ordered?: boolean
+): ListVariant {
+  if (ordered) return "steps";
+  const h = headingContext.toLowerCase();
+  const hasPdfOrLink = items.some((it) => it.links && it.links.length > 0);
+  if (hasPdfOrLink && items.every((it) => it.links && it.links.length > 0)) {
+    return "resources";
+  }
+  if (/restrict|prohibit|rule|regulat|anti-ragging|grievance|warning|do not/i.test(h)) {
+    return "notice";
+  }
+  if (
+    /step|procedure|process|how to|issue|guideline|mission|admission/i.test(h) ||
+    items.every((it) => /^(m\d+|step\s*\d+|\d+[.)])/i.test(it.text.trim()))
+  ) {
+    return "steps";
+  }
+  if (
+    items.length >= 4 ||
+    /skill|highlight|facilit|benefit|feature|objective|outcome|eligibility|collection|program/i.test(
+      h
+    )
+  ) {
+    return "checklist";
+  }
+  return "editorial";
+}
+
+function isSpecialHighlightParagraph(text: string): "info" | "highlight" | null {
+  const t = text.trim();
+  if (/^(note|important|for admissions|contact|helpline|attention)\b/i.test(t)) {
+    return "highlight";
+  }
+  if (t.length >= 25 && t.length <= 240 && /^[“"].+[”"]$/.test(t)) {
+    return "info";
+  }
+  return null;
+}
+
+function isViewOnlyListBlock(b: PageBlock | undefined): boolean {
+  if (!b || b.type !== "list") return false;
+  return (
+    b.items.length === 1 &&
+    !b.items[0].text.trim() &&
+    b.items[0].links?.length === 1 &&
+    b.items[0].links[0].label.trim().toLowerCase() === "view"
+  );
+}
+
+function isVisionMissionFeature(item: PairedFeatureGroup): boolean {
+  return (
+    item.image.src.includes("/icons/") ||
+    /vision|mission|core values/i.test(item.heading)
+  );
+}
+
+function groupBlocksForAlignment(
+  blocks: PageBlock[],
+  disableAutoAccordion = false
+): RenderItem[] {
+  const out: RenderItem[] = [];
+  let i = 0;
+
+  // Pattern A: Opening heading + intro content (paragraphs, subheadings, lists) + nearby photo -> 2-column split (text left, sticky image right)
+  if (blocks[0]?.type === "heading") {
+    let imgIdx = -1;
+    for (let k = 1; k < Math.min(blocks.length, 14); k++) {
+      const blk = blocks[k];
+      if (
+        blk.type === "images" &&
+        blk.items.length === 1 &&
+        !blk.items[0].src.includes("/icons/")
+      ) {
+        imgIdx = k;
+        break;
+      }
+      if (blk.type === "table" || blk.type === "form" || blk.type === "iframe") {
+        break;
+      }
+    }
+
+    if (imgIdx > 0) {
+      const slice = blocks.slice(1, imgIdx);
+      const allIntroCompatible = slice.every(
+        (b) =>
+          b.type === "paragraph" ||
+          b.type === "list" ||
+          (b.type === "heading" && b.level >= 3)
+      );
+      if (slice.length > 0 && allIntroCompatible) {
+        out.push({
+          type: "overview_split",
+          heading: blocks[0].text,
+          body: slice,
+          image: (blocks[imgIdx] as Extract<PageBlock, { type: "images" }>).items[0],
+        });
+        i = imgIdx + 1;
+      }
+    }
+  }
+
+  while (i < blocks.length) {
+    const curr = blocks[i];
+    const next = blocks[i + 1];
+
+    // Pattern B: Single image + heading/paragraphs/lists/links -> clean 2-column feature card (image left, text right)
+    if (
+      curr.type === "images" &&
+      curr.items.length === 1 &&
+      next &&
+      !isViewOnlyListBlock(next) &&
+      (next.type === "heading" ||
+        next.type === "paragraph" ||
+        next.type === "list")
+    ) {
+      const headingText = next.type === "heading" ? next.text : "";
+      const isVisionMissionPair =
+        curr.items[0].src.includes("/icons/") ||
+        /vision|mission|core values/i.test(headingText);
+      const body: PageBlock[] = [];
+      let j = next.type === "heading" ? i + 2 : i + 1;
+      while (
+        j < blocks.length &&
+        !isViewOnlyListBlock(blocks[j]) &&
+        (blocks[j].type === "paragraph" ||
+          blocks[j].type === "list" ||
+          blocks[j].type === "link" ||
+          (!isVisionMissionPair &&
+            blocks[j].type === "heading" &&
+            (blocks[j] as Extract<PageBlock, { type: "heading" }>).level >= 3 &&
+            !/program.*outcome|program.*educational|program.*specific|\b(po|peo|pso)s?\b/i.test(
+              (blocks[j] as Extract<PageBlock, { type: "heading" }>).text
+            )))
+      ) {
+        body.push(blocks[j]);
+        j++;
+      }
+
+      if (body.length > 0) {
+        out.push({
+          type: "paired_feature",
+          image: curr.items[0],
+          heading: headingText,
+          body,
+        });
+        i = j;
+        continue;
+      }
+    }
+
+    // Pattern C: Tab-label list + matching images block -> single-row cards with title above & image below
+    if (
+      curr.type === "list" &&
+      next?.type === "images" &&
+      curr.items.length >= 2 &&
+      curr.items.length <= 4 &&
+      curr.items.length === next.items.length &&
+      curr.items.every((it) => Boolean(it.text && it.text.trim()))
+    ) {
+      out.push({
+        type: "titled_image_row",
+        items: curr.items.map((it, idx) => ({
+          title: it.text.trim(),
+          image: next.items[idx],
+        })),
+      });
+      i += 2;
+      continue;
+    }
+
+    out.push(curr);
+    i++;
+  }
+
+  // Group consecutive Vision/Mission paired_feature items side by side (2 columns)
+  // AND group 3+ consecutive non-icon paired_feature items (e.g. News & Events) into a 3x3 card grid
+  const midOut: RenderItem[] = [];
+  let idx = 0;
+  while (idx < out.length) {
+    const item = out[idx];
+    const nextItem = out[idx + 1];
+    if (
+      item.type === "paired_feature" &&
+      nextItem?.type === "paired_feature" &&
+      isVisionMissionFeature(item) &&
+      isVisionMissionFeature(nextItem)
+    ) {
+      midOut.push({
+        type: "paired_feature_row",
+        items: [item, nextItem],
+      });
+      idx += 2;
+      continue;
+    }
+
+    const isNewsCardFeature = (f: PairedFeatureGroup) =>
+      !isVisionMissionFeature(f) &&
+      f.body.some(
+        (b) =>
+          (b.type === "paragraph" &&
+            (/by\s+admin|read\s+more/i.test(b.text || "") ||
+              (b.links || []).some((l) => /read\s+more/i.test(l.label)))) ||
+          (b.type === "link" && /read\s+more/i.test(b.label))
+      );
+
+    if (item.type === "paired_feature" && isNewsCardFeature(item)) {
+      const run: PairedFeatureGroup[] = [item];
+      let scan = idx + 1;
+      while (scan < out.length) {
+        const cand = out[scan];
+        if (cand.type === "paired_feature" && isNewsCardFeature(cand)) {
+          run.push(cand);
+          scan++;
+          continue;
+        }
+        break;
+      }
+      if (run.length >= 3) {
+        midOut.push({
+          type: "paired_feature_grid_3",
+          items: run,
+        });
+        idx = scan;
+        continue;
+      }
+    }
+
+    midOut.push(item);
+    idx++;
+  }
+
+  // Clean duplicate consecutive identical headings (e.g., H3 followed immediately by H5 with same text)
+  const dedupedBlocks: PageBlock[] = [];
+  for (let idx = 0; idx < blocks.length; idx++) {
+    const cur = blocks[idx];
+    const prev = dedupedBlocks[dedupedBlocks.length - 1];
+    if (
+      cur.type === "heading" &&
+      prev?.type === "heading" &&
+      cur.text.trim().toLowerCase() === prev.text.trim().toLowerCase()
+    ) {
+      continue;
+    }
+    dedupedBlocks.push(cur);
+  }
+  blocks = dedupedBlocks;
+
+  // Group runs of 3+ consecutive gallery images (skipping "View" list links) into a 4x4 card grid
+  const galleryOut: RenderItem[] = [];
+  let gIdx = 0;
+  while (gIdx < midOut.length) {
+    const cur = midOut[gIdx];
+    if (cur.type === "images" && cur.items.length === 1) {
+      const collected: ImageItem[] = [...cur.items];
+      let scan = gIdx + 1;
+      while (scan < midOut.length) {
+        const maybe = midOut[scan];
+        if (isViewOnlyListBlock(maybe as PageBlock)) {
+          scan++;
+          continue;
+        }
+        if (maybe.type === "images") {
+          collected.push(...maybe.items);
+          scan++;
+          continue;
+        }
+        break;
+      }
+      if (collected.length >= 3) {
+        galleryOut.push({
+          type: "gallery_grid_4",
+          items: collected,
+        });
+        gIdx = scan;
+        continue;
+      }
+    }
+    galleryOut.push(cur);
+    gIdx++;
+  }
+
+  // Display all H3-H6 sections openly (no auto-collapsing into dropdowns)
+  void disableAutoAccordion;
+  return galleryOut;
+}
+
+export default function BlockRenderer({
+  blocks,
+  missingDocs = [],
+  disableAutoAccordion = false,
+}: {
+  blocks: PageBlock[];
+  missingDocs?: string[];
+  disableAutoAccordion?: boolean;
+}) {
+  const missingSet = new Set(missingDocs);
+  const [pdfModal, setPdfModal] = useState<{
+    url: string;
+    title: string;
+  } | null>(null);
+  const [lightbox, setLightbox] = useState<{
+    items: ImageItem[];
+    index: number;
+  } | null>(null);
+
+  const renderItems = groupBlocksForAlignment(blocks, disableAutoAccordion);
+  let lastHeading = "";
+
+  const renderStyledList = (
+    b: Extract<PageBlock, { type: "list" }>,
+    headingCtx: string
+  ) => {
+    const variant = inferListVariant(headingCtx, b.items, b.ordered);
+    return (
+      <StyledList
+        ordered={b.ordered}
+        variant={variant}
+        items={b.items.map((it) => {
+          const hasOnlyMatchingLink =
+            it.links?.length === 1 &&
+            it.links[0].label?.trim().toLowerCase() ===
+              it.text.trim().toLowerCase();
+          return {
+            text: hasOnlyMatchingLink ? "" : it.text,
+            badge:
+              it.links && it.links.length > 0 ? (
+                <>
+                  {it.links.map((lnk, lli) => (
+                    <InlineLinkBadge
+                      key={lli}
+                      link={lnk}
+                      isMissing={missingSet.has(lnk.href)}
+                      onPreviewPdf={(url, title) =>
+                        setPdfModal({ url, title })
+                      }
+                    />
+                  ))}
+                </>
+              ) : undefined,
+          };
+        })}
+      />
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      {renderItems.map((block, idx) => {
+        if (block.type === "heading") {
+          lastHeading = block.text;
+        }
+
+        if (block.type === "accordion_group") {
+          return (
+            <EditorialAccordion
+              key={idx}
+              defaultOpenIndex={0}
+              items={block.sections.map((sec, sIdx) => ({
+                id: `${idx}-${sIdx}`,
+                title: sec.title,
+                content: (
+                  <div className="space-y-3">
+                    {sec.body.map((b, bi) => {
+                      if (b.type === "paragraph") {
+                        const tone = b.text
+                          ? isSpecialHighlightParagraph(b.text)
+                          : null;
+                        if (tone && b.text && !b.links?.length) {
+                          return (
+                            <HighlightNotice
+                              key={bi}
+                              text={b.text}
+                              tone={tone}
+                            />
+                          );
+                        }
+                        return (
+                          <div
+                            key={bi}
+                            className="space-y-2 text-[15px] leading-[1.8] text-slate-700"
+                          >
+                            {b.text && <p>{b.text}</p>}
+                            {b.links && b.links.length > 0 && (
+                              <div className="flex flex-wrap gap-2">
+                                {b.links.map((lnk, li) => (
+                                  <InlineLinkBadge
+                                    key={li}
+                                    link={lnk}
+                                    onPreviewPdf={(url, title) =>
+                                      setPdfModal({ url, title })
+                                    }
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+                      if (b.type === "list") {
+                        return (
+                          <div key={bi}>{renderStyledList(b, sec.title)}</div>
+                        );
+                      }
+                      if (b.type === "link") {
+                        return (
+                          <div key={bi}>
+                            <InlineLinkBadge
+                              link={b}
+                              onPreviewPdf={(url, title) =>
+                                setPdfModal({ url, title })
+                              }
+                            />
+                          </div>
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                ),
+              }))}
+            />
+          );
+        }
+        if (block.type === "overview_split") {
+          return (
+            <div
+              key={idx}
+              className="grid grid-cols-1 items-start gap-8 border-b border-slate-200/80 pb-8 lg:grid-cols-12"
+            >
+              <div className="space-y-4 lg:col-span-7">
+                <div className="flex items-center gap-3 border-b border-slate-200/90 pb-2.5">
+                  <span className="h-6 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                  <h2 className="text-2xl font-extrabold tracking-tight text-[#08387f] sm:text-[28px]">
+                    {block.heading}
+                  </h2>
+                </div>
+                <div className="space-y-3.5 text-[15px] leading-[1.75] text-slate-700">
+                  {block.body.map((b, bi) => {
+                    if (b.type === "heading") {
+                      return (
+                        <h3
+                          key={bi}
+                          className="pt-2 text-base font-extrabold uppercase tracking-wide text-[#eb1f22]"
+                        >
+                          {b.text}
+                        </h3>
+                      );
+                    }
+                    if (b.type === "paragraph") {
+                      return (
+                        <div key={bi} className="space-y-2">
+                          {b.text && <p>{b.text}</p>}
+                          {b.links && b.links.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                              {b.links.map((lnk, li) => (
+                                <InlineLinkBadge
+                                  key={li}
+                                  link={lnk}
+                                  onPreviewPdf={(url, title) =>
+                                    setPdfModal({ url, title })
+                                  }
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+                    if (b.type === "list") {
+                      return (
+                        <ul key={bi} className="space-y-2">
+                          {b.items.map((it, li) => (
+                            <li key={li} className="flex items-start gap-2.5">
+                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
+                              <span>{it.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+                    return null;
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:sticky lg:top-28 lg:col-span-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightbox({ items: [block.image], index: 0 })
+                  }
+                  className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-md transition-all hover:border-[#08387f]/35 hover:shadow-lg"
+                >
+                  <img
+                    src={block.image.src}
+                    alt={block.image.alt || block.heading}
+                    className="max-h-[460px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                    <ZoomIn className="h-4 w-4" />
+                  </span>
+                </button>
+              </div>
+            </div>
+          );
+        }
+
+        if (block.type === "paired_feature_grid_3") {
+          return (
+            <div
+              key={idx}
+              className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {block.items.map((item, itemIdx) => {
+                const actionLink = item.body
+                  .flatMap((b) =>
+                    b.type === "paragraph"
+                      ? b.links || []
+                      : b.type === "list"
+                      ? b.items.flatMap((it) => it.links || [])
+                      : []
+                  )
+                  .find((lnk) => lnk.href && lnk.href !== "#");
+
+                const metaLabel = item.body
+                  .flatMap((b) =>
+                    b.type === "list" ? b.items.map((it) => it.text) : []
+                  )
+                  .find((t) => t && t.trim().length > 0);
+
+                const rawSummary = item.body
+                  .filter(
+                    (b): b is Extract<PageBlock, { type: "paragraph" }> =>
+                      b.type === "paragraph" && Boolean(b.text)
+                  )
+                  .map((b) => b.text)
+                  .join(" ")
+                  .replace(/\s*\.\.\.\s*READ MORE\s*$/i, "...")
+                  .replace(/\s*READ MORE\s*$/i, "")
+                  .trim();
+
+                return (
+                  <article
+                    key={itemIdx}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#08387f]/35 hover:shadow-lg"
+                  >
+                    <div className="h-1.5 w-full bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightbox({ items: [item.image], index: 0 })
+                      }
+                      className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-slate-100 text-left"
+                    >
+                      <img
+                        src={item.image.src}
+                        alt={item.image.alt || item.heading}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </button>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        {metaLabel && (
+                          <span className="inline-block rounded-full bg-[#fdf2f2] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#eb1f22]">
+                            {metaLabel}
+                          </span>
+                        )}
+                        <h3 className="mt-2 line-clamp-2 text-lg font-extrabold leading-snug text-[#08387f] transition-colors group-hover:text-[#eb1f22]">
+                          {item.heading}
+                        </h3>
+                        {rawSummary && (
+                          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                            {rawSummary}
+                          </p>
+                        )}
+                      </div>
+
+                      {actionLink && (
+                        <div className="mt-5 border-t border-slate-100 pt-4">
+                          {actionLink.external ||
+                          actionLink.href.startsWith("http") ||
+                          actionLink.isPdf ? (
+                            <a
+                              href={actionLink.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex w-full items-center justify-between rounded-xl bg-[#08387f] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#eb1f22]"
+                            >
+                              <span>{actionLink.label || "Read More"}</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          ) : (
+                            <Link
+                              href={actionLink.href}
+                              className="inline-flex w-full items-center justify-between rounded-xl bg-[#08387f] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#eb1f22]"
+                            >
+                              <span>{actionLink.label || "Read More"}</span>
+                              <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                            </Link>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          );
+        }
+
+        if (block.type === "titled_image_row") {
+          const colsClass =
+            block.items.length === 2
+              ? "grid-cols-1 md:grid-cols-2"
+              : block.items.length === 3
+                ? "grid-cols-1 md:grid-cols-3"
+                : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+          const allImgs = block.items.map((x) => x.image);
+          return (
+            <div key={idx} className={`my-6 grid gap-5 ${colsClass}`}>
+              {block.items.map((item, ii) => (
+                <div
+                  key={ii}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#08387f]/35 hover:shadow-md"
+                >
+                  <div className="h-1 w-full bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+                  <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/80 px-4 py-3">
+                    <span className="h-4 w-1 shrink-0 rounded-full bg-[#eb1f22]" />
+                    <h4 className="text-sm font-extrabold tracking-wide text-[#08387f]">
+                      {item.title}
+                    </h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ items: allImgs, index: ii })}
+                    className="relative flex flex-1 cursor-pointer items-center justify-center overflow-hidden bg-white p-2.5"
+                  >
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt || item.title}
+                      loading="lazy"
+                      className="max-h-[420px] w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                    <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          );
+        }
+
+        if (block.type === "gallery_grid_4") {
+          const useThreeCols =
+            block.items.length % 3 === 0 && block.items.length % 4 !== 0;
+          return (
+            <div
+              key={idx}
+              className={`my-6 grid grid-cols-1 gap-5 ${
+                useThreeCols
+                  ? "sm:grid-cols-2 lg:grid-cols-3"
+                  : "sm:grid-cols-2 lg:grid-cols-4"
+              }`}
+            >
+              {block.items.map((img, ii) => (
+                <button
+                  key={ii}
+                  type="button"
+                  onClick={() =>
+                    setLightbox({ items: block.items, index: ii })
+                  }
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#08387f]/40 hover:shadow-lg cursor-pointer"
+                >
+                  <div className="h-1 w-full bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-white p-2.5">
+                    <img
+                      src={img.src}
+                      alt={img.alt || `SEACET Photo ${ii + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          );
+        }
+
+        if (block.type === "paired_feature_row") {
+          return (
+            <div
+              key={idx}
+              className="my-4 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
+            >
+              {block.items.map((item, itemIdx) => (
+                <div
+                  key={itemIdx}
+                  className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md"
+                >
+                  <div className="h-1 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+                  <div className="flex flex-1 flex-col items-center p-6 sm:p-8">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightbox({ items: [item.image], index: 0 })
+                      }
+                      className="group mb-5 flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 shadow-xs transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                    >
+                      <img
+                        src={item.image.src}
+                        alt={item.image.alt || item.heading}
+                        loading="lazy"
+                        className="h-32 w-32 rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </button>
+
+                    <div className="w-full space-y-3">
+                      <div className="flex items-center justify-center gap-2.5">
+                        <span className="h-5 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                        <h3 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
+                          {item.heading}
+                        </h3>
+                      </div>
+
+                      <div className="space-y-2.5 text-[15px] leading-[1.75] text-slate-700">
+                        {item.body.map((b, bi) => {
+                          if (b.type === "paragraph") {
+                            return (
+                              <div
+                                key={bi}
+                                className="space-y-2 text-left"
+                              >
+                                {b.text && <p>{b.text}</p>}
+                                {b.links && b.links.length > 0 && (
+                                  <div className="flex flex-wrap gap-2">
+                                    {b.links.map((lnk, li) => (
+                                      <InlineLinkBadge
+                                        key={li}
+                                        link={lnk}
+                                        onPreviewPdf={(url, title) =>
+                                          setPdfModal({ url, title })
+                                        }
+                                      />
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+                          if (b.type === "list") {
+                            return (
+                              <ul key={bi} className="space-y-2 text-left">
+                                {b.items.map((it, li) => (
+                                  <li
+                                    key={li}
+                                    className="flex items-start gap-2.5"
+                                  >
+                                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
+                                    <span>{it.text}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            );
+                          }
+                          return null;
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        }
+
+        if (block.type === "paired_feature") {
+          const isVisionMission =
+            block.image.src.includes("/icons/") ||
+            /vision|mission|core values/i.test(block.heading);
+
+          return (
+            <div
+              key={idx}
+              className="my-4 rounded-2xl border border-slate-200 bg-white shadow-xs"
+            >
+              <div className="h-1 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+              {isVisionMission ? (
+                <div className="flex flex-col items-center p-6 sm:p-8">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({ items: [block.image], index: 0 })
+                    }
+                    className="group mb-5 flex w-44 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 shadow-xs transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                  >
+                    <img
+                      src={block.image.src}
+                      alt={block.image.alt || block.heading}
+                      loading="lazy"
+                      className="h-36 w-36 rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+
+                  <div className="w-full space-y-3">
+                    <div className="flex items-center justify-center gap-2.5">
+                      <span className="h-5 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                      <h3 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
+                        {block.heading}
+                      </h3>
+                    </div>
+
+                    <div className="mx-auto max-w-3xl space-y-2.5 text-center text-[15px] leading-[1.75] text-slate-700">
+                      {block.body.map((b, bi) => {
+                        if (b.type === "paragraph") {
+                          return (
+                            <div key={bi} className="space-y-2">
+                              {b.text && <p>{b.text}</p>}
+                              {b.links && b.links.length > 0 && (
+                                <div className="flex flex-wrap justify-center gap-2">
+                                  {b.links.map((lnk, li) => (
+                                    <InlineLinkBadge
+                                      key={li}
+                                      link={lnk}
+                                      onPreviewPdf={(url, title) =>
+                                        setPdfModal({ url, title })
+                                      }
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        }
+                        if (b.type === "list") {
+                          return (
+                            <ul
+                              key={bi}
+                              className="space-y-2 text-left"
+                            >
+                              {b.items.map((it, li) => (
+                                <li
+                                  key={li}
+                                  className="flex items-start gap-2.5"
+                                >
+                                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
+                                  <span>{it.text}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        return null;
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 items-center gap-7 p-6 sm:p-8 md:grid-cols-12">
+                  <div className="flex justify-center md:sticky md:top-28 md:col-span-5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightbox({ items: [block.image], index: 0 })
+                      }
+                      className="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                    >
+                      <img
+                        src={block.image.src}
+                        alt={block.image.alt || block.heading}
+                        loading="lazy"
+                        className="max-h-80 w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </button>
+                  </div>
+
+                  <div className="space-y-3 md:col-span-7">
+                    {block.heading && (
+                      <div className="flex items-center gap-2.5">
+                        <span className="h-5 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                        <h3 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
+                          {block.heading}
+                        </h3>
+                      </div>
+                    )}
+
+                    <div className="space-y-2.5 text-[15px] leading-[1.75] text-slate-700">
+                      {block.body.map((b, bi) => {
+                        if (b.type === "heading") {
+                          return (
+                            <h4
+                              key={bi}
+                              className="pt-1 text-sm font-extrabold uppercase tracking-wide text-[#eb1f22]"
+                            >
+                              {b.text}
+                            </h4>
+                          );
+                        }
+                        if (b.type === "link") {
+                          return (
+                            <div key={bi} className="pt-1">
+                              <InlineLinkBadge
+                                link={{
+                                  label: b.label,
+                                  href: b.href,
+                                  isPdf: b.isPdf,
+                                  external: b.external,
+                                }}
+                                isMissing={missingSet.has(b.href)}
+                                onPreviewPdf={(url, title) =>
+                                  setPdfModal({ url, title })
+                                }
+                              />
+                            </div>
+                          );
+                        }
+                        if (b.type === "paragraph") {
+                          return (
+                            <div key={bi} className="space-y-2">
+                              {b.text && <p>{b.text}</p>}
+                            {b.links && b.links.length > 0 && (
+                              <div className="flex flex-wrap gap-2">
+                                {b.links.map((lnk, li) => (
+                                  <InlineLinkBadge
+                                    key={li}
+                                    link={lnk}
+                                    onPreviewPdf={(url, title) =>
+                                      setPdfModal({ url, title })
+                                    }
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+                      if (b.type === "list") {
+                        return (
+                          <ul key={bi} className="space-y-2">
+                            {b.items.map((it, li) => (
+                              <li
+                                key={li}
+                                className="flex items-start gap-2.5"
+                              >
+                                <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
+                                <span>{it.text}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                </div>
+              </div>
+              )}
+            </div>
+          );
+        }
+
+        switch (block.type) {
+          case "heading": {
+            if (block.level <= 2) {
+              return (
+                <div
+                  key={idx}
+                  className="flex items-center gap-3 border-b border-slate-200/90 pt-4 pb-2.5"
+                >
+                  <span className="h-6 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                  <h2 className="text-2xl font-extrabold tracking-tight text-[#08387f] sm:text-[28px]">
+                    {block.text}
+                  </h2>
+                </div>
+              );
+            }
+            if (block.level === 3) {
+              return (
+                <div
+                  key={idx}
+                  className="mt-4 flex items-center gap-2.5 rounded-r-xl border-l-4 border-[#eb1f22] bg-gradient-to-r from-[#08387f]/8 to-transparent px-4 py-2.5"
+                >
+                  <h3 className="text-lg font-extrabold tracking-tight text-[#08387f] sm:text-xl">
+                    {block.text}
+                  </h3>
+                </div>
+              );
+            }
+            if (block.level >= 5) {
+              return (
+                <h5
+                  key={idx}
+                  className="flex items-center gap-2 pt-2 text-[15px] font-extrabold text-[#a31d21]"
+                >
+                  <span className="text-[#eb1f22]">&raquo;</span>
+                  <span>{block.text}</span>
+                </h5>
+              );
+            }
+            return (
+              <h4
+                key={idx}
+                className="pt-1 text-base font-bold text-[#eb1f22] sm:text-lg"
+              >
+                {block.text}
+              </h4>
+            );
+          }
+
+          case "paragraph": {
+            const tone = block.text
+              ? isSpecialHighlightParagraph(block.text)
+              : null;
+            if (tone && block.text && !block.links?.length) {
+              return <HighlightNotice key={idx} text={block.text} tone={tone} />;
+            }
+            return (
+              <div
+                key={idx}
+                className="space-y-2.5 text-[15.5px] leading-[1.8] text-slate-700"
+              >
+                {block.text && <p>{block.text}</p>}
+                {block.links && block.links.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-0.5">
+                    {block.links.map((lnk, li) => (
+                      <InlineLinkBadge
+                        key={li}
+                        link={lnk}
+                        onPreviewPdf={(url, title) =>
+                          setPdfModal({ url, title })
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
+          case "list":
+            return <div key={idx}>{renderStyledList(block, lastHeading)}</div>;
+
+          case "table":
+            return (
+              <div
+                key={idx}
+                className="my-6 overflow-x-auto rounded-2xl border border-[#08387f]/25 bg-white shadow-sm"
+              >
+                <table className="w-full border-collapse text-left text-sm">
+                  {block.headers.length > 0 && (
+                    <thead className="bg-gradient-to-r from-[#08387f] via-[#133b82] to-[#c8181b] text-white">
+                      {block.headers.map((hrow, hi) => (
+                        <tr key={hi} className="divide-x divide-white/20">
+                          {hrow.map((cell, ci) => (
+                            <th
+                              key={ci}
+                              className="border-b-2 border-[#eb1f22] px-4 py-3.5 text-xs font-extrabold uppercase tracking-wider"
+                            >
+                              {cell}
+                            </th>
+                          ))}
+                        </tr>
+                      ))}
+                    </thead>
+                  )}
+                  <tbody className="divide-y divide-slate-200">
+                    {block.rows.map((row, ri) => (
+                      <tr
+                        key={ri}
+                        className="divide-x divide-slate-200 transition-colors even:bg-blue-50/35 hover:bg-[#fdf2f2]/60"
+                      >
+                        {row.map((cell, ci) => {
+                          const hasMatchingLinkText =
+                            cell.links?.length === 1 &&
+                            cell.links[0].label?.trim().toLowerCase() ===
+                              (cell.text || "").trim().toLowerCase();
+                          return (
+                            <td
+                              key={ci}
+                              className="px-4 py-3.5 align-top text-slate-700"
+                            >
+                              {cell.images && cell.images.length > 0 && (
+                                <div className="mb-2 flex flex-wrap gap-2">
+                                  {cell.images.map((im, ii) => (
+                                    <img
+                                      key={ii}
+                                      src={im.src}
+                                      alt={im.alt || "Table image"}
+                                      className="h-16 w-16 rounded-xl border border-slate-200 object-cover object-top shadow-xs"
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                              {cell.text && !hasMatchingLinkText && (
+                                <span className="leading-relaxed">
+                                  {cell.text}
+                                </span>
+                              )}
+                              {cell.links && cell.links.length > 0 && (
+                                <div
+                                  className={`${
+                                    cell.text && !hasMatchingLinkText
+                                      ? "mt-1.5"
+                                      : ""
+                                  } flex flex-wrap gap-1.5`}
+                                >
+                                  {cell.links.map((lnk, li) => (
+                                    <InlineLinkBadge
+                                      key={li}
+                                      link={lnk}
+                                      isMissing={missingSet.has(lnk.href)}
+                                      onPreviewPdf={(url, title) =>
+                                        setPdfModal({ url, title })
+                                      }
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+
+          case "images":
+            if (block.items.length === 1) {
+              const singleImg = block.items[0];
+              return (
+                <div key={idx} className="my-5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({ items: block.items, index: 0 })
+                    }
+                    className="group relative inline-block max-w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                  >
+                    <img
+                      src={singleImg.src}
+                      alt={singleImg.alt || "SEACET Image"}
+                      loading="lazy"
+                      className="max-h-[440px] w-auto max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                    />
+                    <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/80 text-white opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </button>
+                </div>
+              );
+            }
+            if (block.items.length === 2) {
+              return (
+                <div key={idx} className="mx-auto my-6 max-w-4xl space-y-6">
+                  {block.items.map((img, ii) => (
+                    <button
+                      key={ii}
+                      type="button"
+                      onClick={() =>
+                        setLightbox({ items: block.items, index: ii })
+                      }
+                      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt || `SEACET Image ${ii + 1}`}
+                        loading="lazy"
+                        className="mx-auto max-h-[520px] w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                      />
+                      <span className="pointer-events-none absolute right-4 bottom-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                        <ZoomIn className="h-4 w-4" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              );
+            }
+            const useThreeCols =
+              block.items.length % 3 === 0 && block.items.length % 4 !== 0;
+            return (
+              <div
+                key={idx}
+                className={`my-6 grid grid-cols-1 gap-5 ${
+                  useThreeCols
+                    ? "sm:grid-cols-2 lg:grid-cols-3"
+                    : "sm:grid-cols-2 lg:grid-cols-4"
+                }`}
+              >
+                {block.items.map((img, ii) => (
+                  <button
+                    key={ii}
+                    type="button"
+                    onClick={() =>
+                      setLightbox({ items: block.items, index: ii })
+                    }
+                    className={`group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white ${
+                      useThreeCols ? "p-1.5" : "p-3"
+                    } text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#08387f]/35 hover:shadow-md`}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt || `SEACET Image ${ii + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="pointer-events-none absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            );
+
+          case "image_link":
+            return (
+              <div key={idx} className="my-4 inline-block max-w-full">
+                <a
+                  href={block.href}
+                  target={
+                    block.href.startsWith("http") ||
+                    block.href.endsWith(".pdf")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                >
+                  <img
+                    src={block.src}
+                    alt={block.alt || block.label}
+                    className="max-h-72 w-auto object-contain"
+                  />
+                  {block.label && (
+                    <div className="border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-sm font-bold text-[#08387f]">
+                      {block.label}
+                    </div>
+                  )}
+                </a>
+              </div>
+            );
+
+          case "link":
+            if (block.isPdf) {
+              return (
+                <div
+                  key={idx}
+                  className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-[#08387f]/40 hover:bg-white hover:shadow-xs sm:flex-row sm:items-center"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08387f] text-white shadow-xs">
+                      <FileText className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-[#08387f]">
+                        {block.label}
+                      </p>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#eb1f22]">
+                        PDF Document
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center">
+                    {missingSet.has(block.href) ||
+                    !block.href ||
+                    block.href === "#" ? (
+                      <a
+                        href="#"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#eb1f22] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#08387f]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={block.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#eb1f22] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#08387f]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            }
+            return (
+              <div key={idx} className="my-2">
+                <InlineLinkBadge
+                  link={block}
+                  onPreviewPdf={(url, title) => setPdfModal({ url, title })}
+                />
+              </div>
+            );
+
+          case "iframe":
+            return (
+              <div
+                key={idx}
+                className="my-6 aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xs"
+              >
+                <iframe
+                  src={block.src}
+                  title={block.title || "Embedded Content"}
+                  allowFullScreen
+                  loading="lazy"
+                  className="h-full w-full border-0"
+                />
+              </div>
+            );
+
+          case "form":
+            return (
+              <DynamicFormBlock key={idx} id={block.id} fields={block.fields} />
+            );
+
+          default:
+            return null;
+        }
+      })}
+
+      {/* PDF Preview Modal */}
+      <PdfViewerModal
+        url={pdfModal?.url || null}
+        title={pdfModal?.title}
+        onClose={() => setPdfModal(null)}
+      />
+
+      {/* Image Lightbox Modal */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            aria-label="Close lightbox"
+            className="absolute top-4 right-4 cursor-pointer rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {lightbox.items.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous image"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox({
+                    ...lightbox,
+                    index:
+                      lightbox.index === 0
+                        ? lightbox.items.length - 1
+                        : lightbox.index - 1,
+                  });
+                }}
+                className="absolute left-4 cursor-pointer rounded-full bg-white/10 p-3 text-white transition-colors hover:bg-white/20"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next image"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox({
+                    ...lightbox,
+                    index: (lightbox.index + 1) % lightbox.items.length,
+                  });
+                }}
+                className="absolute right-4 cursor-pointer rounded-full bg-white/10 p-3 text-white transition-colors hover:bg-white/20"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="flex max-h-[85vh] max-w-5xl flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightbox.items[lightbox.index].src}
+              alt={lightbox.items[lightbox.index].alt || "Gallery image"}
+              className="max-h-[80vh] max-w-full rounded-xl object-contain"
+            />
+            {lightbox.items[lightbox.index].alt && (
+              <p className="mt-3 text-sm text-white">
+                {lightbox.items[lightbox.index].alt}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

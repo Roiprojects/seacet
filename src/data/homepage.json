@@ -1,0 +1,644 @@
+{
+  "heroSlides": [
+    {
+      "desktopImage": "/assets/images/sliders/slidervtwo/b3-hd.jpg",
+      "mobileImage": "/assets/images/Mob-Banner.jpg",
+      "alt": "BE Admission Open 2026-27 @ SEACET, Bangalore"
+    },
+    {
+      "desktopImage": "/assets/images/sliders/slidervtwo/naac-banner-hd.jpg",
+      "mobileImage": "/assets/images/NAAC-M-Banner.jpg",
+      "alt": "SEA College of Engineering and Technology Accredited with NAAC B++ Grade"
+    }
+  ],
+  "announcements": [
+    "Welcome to S.E.A College of Engineering and Technology",
+    "International Conference on Emerging Trends in Green Engineering Business Excellence and Applied Sciences 2026 on April 9th and 10th 2026.",
+    "Admission Open for 2026-27 Batch",
+    "Accredited with Grade B++ by National Assessment and Accreditation Council [NAAC]",
+    "Approved by All India Council for Technical Education [AICTE]."
+  ],
+  "vision": "To impart quality based professional education incorporating values and ethics through research, innovation and academic excellence for betterment of mankind.",
+  "missions": [
+    "M1: To achieve academic excellence through OBE.",
+    "M2: To provide conducive environment for teaching, learning and holistic development.",
+    "M3: To imbibe research, innovation and entrepreneurship eco-system.",
+    "M4: To nurture the gap between academia and industry for sustainable growth."
+  ],
+  "upcomingEvents": [
+    {
+      "title": "Freshers Day For First Year B.E, M.B.A & M,Tech Students. AY 2026-27",
+      "details": [
+        "31 Oct 2026",
+        "Multipurpose Auditorium, SEACET",
+        "Chief Guest Sri. Dr. Narasimha Murthy M.A Snr. Director & Country Head Quality Management, Head-Global Software Quality Management, Infineon Technologies India Pvt Ltd",
+        "Chief Patron Smt. Manjula A. Krishnappa Chairman - SEA Group",
+        "Guest of Honour Sri. D.T. Srinivas - MLC Karnataka, President, OBC Dept, KPCC, Secretary, SEA Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions"
+      ],
+      "image": "/assets/images/events/fday2026.jpg",
+      "links": [
+        {
+          "label": "Freshers Day For First Year B.E, M.B.A & M,Tech Students. AY 2026-27",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "IEEE Day Celebration",
+      "details": [
+        "15 Oct 2026",
+        "AC Seminar Hall, SEACET",
+        "Chief Guest Dr. S Raghavan Professor (HAG), Retd. National Institute of Technology (NIT), Tiruchirapalli IEEE EMBS ExCom Member",
+        "Guest of Honour Sri. D.T. Srinivas - MLC Karnataka, President, OBC Dept, KPCC, Secretary, SEA Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions Dr. K. Viyyanna Rao - Director, S. E. A Education Trust, Bengaluru, India"
+      ],
+      "image": "/assets/images/events/ieeeday2026.jpg",
+      "links": [
+        {
+          "label": "IEEE Day Celebration",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "The New Era of Robotics From Present to Future",
+      "details": [
+        "17 Sep 2026",
+        "ECE Seminar Hall, SEACET",
+        "Department of Electronics And Communication Engineering Cordially Invite you for the Robotics Club activity on",
+        "The New Era of Robotics From Present to Future"
+      ],
+      "image": "/assets/images/events/eday26.jpg",
+      "links": [
+        {
+          "label": "The New Era of Robotics From Present to Future",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Internal Smart India Hackathon (SIH) 2026>",
+      "details": [
+        "28 Aug 2026",
+        "SEACET",
+        "Student Co-Ordinator Rakshith R (ECE) - 6360768779 Manikanta KV (ECE) - 7338195444",
+        "Guest of Honour Dr. Usha Desai - Dean R&D/SPOC, SIH 2026 +91 9738923463, research.cell@seaedu.ac.in Dr. S.B. Anil Kumar - IIC President Dr. Yogesh G.S - Principal, S.E.A CET"
+      ],
+      "image": "/assets/images/events/isih2026.jpg",
+      "links": [
+        {
+          "label": "Internal Smart India Hackathon (SIH) 2026>",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Academic Collaboration with Shinawatra University",
+      "details": [
+        "11 Aug 2026",
+        "AC Seminar Hall, SEACET",
+        "We Cordially Invite Dr. Venus Dennen Claver - Global Engagement Strategist Shinawatra University, Bangkok, Thailand Dr. Pratikshya Bhandari - Director of International Affairs Shinawatra University, Bangkok, Thailand",
+        "Presided By Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions",
+        "Guest of Honour Sri. D.T. Srinivas - MLC Karnataka, President, OBC Dept, KPCC, Secretary, SEA Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions Mr. Rohan R Yadav - Trustee, S.E.A. Group of Institutions Dr. K. Viyyanna Rao - Director, S. E. A Education Trust, Bengaluru, India"
+      ],
+      "image": "/assets/images/events/acsu.jpg",
+      "links": [
+        {
+          "label": "Academic Collaboration with Shinawatra University",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "MSME IDEA HACKATHON 6.0 - Frontier Technology in MSMEs",
+      "details": [
+        "14 July 2026",
+        "SEA Campus",
+        "S.E.A CET Invites Application for MSME IDEA HACKATHON 6.0 - Frontier Technology in MSMEs Host Institute (HI): SEA College of Engineering & Technology",
+        "Themes for HACKATHON 6.0 Renewable Energy Energy Efficiency Automotive Technology Industry 4.0 and 5.0 Robotics and Automation Frontier Technologies",
+        "Apply Now: Register & submit your ideas in: Click Here"
+      ],
+      "image": "/assets/images/events/msmeih.jpg",
+      "links": [
+        {
+          "label": "MSME IDEA HACKATHON 6.0 - Frontier Technology in MSMEs",
+          "href": "#"
+        },
+        {
+          "label": "Click Here",
+          "href": "https://my.msme.gov.in/inc/Hackathon_Reg.aspx"
+        }
+      ]
+    },
+    {
+      "title": "4th International Conference On Inventive Computing And Informatics Icici 2026",
+      "details": [
+        "10-12 June 2026",
+        "SEA Campus",
+        "Chief Patrons Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions Dr. S. Vidyashankar - Vice Chancellor, VTU, Belagavi, India Sri. D.T. Srinivas - South East Teachers Constituency & Secretary, S.E.A. Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions",
+        "Patrons Dr. Prasad B Rampure - Registrar, VTU, Belagavi, India Dr. Ujwal U. J. - Registrar (Evaluation), VTU, Belagavi, India Dr. K. Viyyanna Rao - Director, S. E. A Education Trust, Bengaluru, India"
+      ],
+      "image": "/assets/images/events/icici.jpg",
+      "links": [
+        {
+          "label": "4th International Conference On Inventive Computing And Informatics Icici 2026",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Inaugural Ceremony - 4th International Conference on Inventive Computing & Informatics",
+      "details": [
+        "10 June 2026",
+        "Seminar Hall",
+        "Chief Guests Dr. Suranjana Gupta - Research Consultant, IEEE-EMBS, ExCom Member Mr. Sandeep Phatak - Lab & Automation Manager, Intel Technology Indian Pvt. Ltd. Bangalore, India Dr. K. Viyyanna Rao - Honory Director, SEA Education Trust",
+        "Presided By Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions",
+        "Chief Patrons Sri. D.T. Srinivas - South East Teachers Constituency & Secretary, S.E.A. Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions"
+      ],
+      "image": "/assets/images/events/ici4.jpg",
+      "links": [
+        {
+          "label": "Inaugural Ceremony - 4th International Conference on Inventive Computing & Informatics",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Graduation Day 2026 For B.E, M.Tech & MBA Students",
+      "details": [
+        "06 June 2026",
+        "SEA Multipurpose Auditorium",
+        "Chief Guest Mr. Praveen Kamath K - GM HR & Global Head Strategic Functional Hiring, Wipro",
+        "Presided By Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions",
+        "Guest of Honour Sri. D.T. Srinivas - South East Teachers Constituency & Secretary, S.E.A. Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions Mr. Rohan R Yadav - Trustee, S.E.A. Group of Institutions"
+      ],
+      "image": "/assets/images/events/GD2026.jpg",
+      "links": [
+        {
+          "label": "Graduation Day 2026 For B.E, M.Tech & MBA Students",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Silver Jublee Cultural Festival",
+      "details": [
+        "29-30 Apr 2026",
+        "SEA Campus",
+        "Celebrating 25 Glorious Years of Excellence Where Legacy Ignites Talent, A Grand Stage for Creativity & Culture",
+        "25 Cultural Events Music Dance Theatre Art",
+        "Student Co-Ordinator Mr. Roshan +91 7353313603",
+        "Faculty Co-Ordinator Ms. Sri Lasya +91 8105548973"
+      ],
+      "image": "/assets/images/events/samantana.jpg",
+      "links": [
+        {
+          "label": "Silver Jublee Cultural Festival",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Valedictory of Inno think: Design To Empower Intra Poster Presentation-2026",
+      "details": [
+        "10 Apr 2026",
+        "2:00 PM AC Seminar Hall",
+        "Chief Guest Dr. Chandra Shekar SM - Senior Professor, Vemana Institute of Technology, Bengaluru",
+        "Guest of Honour Mahaveer Jain - Director Quality, Malnad Alloy Castings, Shivamogga, Karnataka Mr. Vinayak S P - Senior Analyst Learning Infosys limited, Bengaluru Mr. Vivek S Chinnaiah - Senior Technical Lead, Virtusa Consulting Firm",
+        "Chief Patrons Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions Sri. D.T. Srinivas - MLC-Teacher’s Constituency & Secretary, S.E.A Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA & CEO, S.E.A Group of Institutions Smt. K. Anupama - Jt.Secretary & Treasurer, S.E.A Group of Institutions Ms.Vinisha S. Yadav - Vice President, S.E.A Group of Institutions"
+      ],
+      "image": "/assets/images/events/itd2026.jpg",
+      "links": [
+        {
+          "label": "Valedictory of Inno think: Design To Empower Intra Poster Presentation-2026",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Inaugural Ceremony of International Conference ICET-2026",
+      "details": [
+        "09 Apr 2026",
+        "10:30 AM AC Seminar Hall",
+        "Chief Guest Dr. U Chandra Shekar - Vice Chancellor, GGU , Rajahmahendravaram Former Scientist, GTRE, DRDO",
+        "Guest of Honour Dr. Mohan Rao G - Retd. Senior Professor,Dept of Instrumentation and Applied Physics, IISc, BLR Mr. Sreenivasa Sekhar Josyula - Chief Technology Officer, Accenture, Global Operations",
+        "Chief Patrons Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions Sri. D.T. Srinivas - MLC-Teacher’s Constituency & Secretary, S.E.A Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA & CEO, S.E.A Group of Institutions Smt. K. Anupama - Jt.Secretary & Treasurer, S.E.A Group of Institutions Ms.Vinisha S. Yadav - Vice President, S.E.A Group of Institutions Dr.Brijesh S. Yadav, Sri. Rohan R. Yadav, Dr. K Viyyanna Rao"
+      ],
+      "image": "/assets/images/events/icet2026.jpg",
+      "links": [
+        {
+          "label": "Inaugural Ceremony of International Conference ICET-2026",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "MSME Technology: Opportunities for Young Minds",
+      "details": [
+        "24 Mar 2026",
+        "01:30 PM AC Seminar Hall",
+        "Chief Guest Mr. R. Gopinath Rao, IEDS - Deputy Director (Rtd), MSME DFO, GoI",
+        "Guest of Honour Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions Sri. D.T. Srinivas - South East Teachers Constituency & Secretary, S.E.A. Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Mr. Rohan R Yadav - Trustee, S.E.A. Group of Institutions Dr B. Venkata Narayan - Principal - SEACET Dr. Usha Desai - IEEE EMBS ExCom Member"
+      ],
+      "image": "/assets/images/events/msmet.jpg",
+      "links": [
+        {
+          "label": "MSME Technology: Opportunities for Young Minds",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "7 Days Workshop",
+      "details": [
+        "16 Mar 2026 to 23 Mar 2026",
+        "GTTC Center SEACET",
+        "EV DOMAIN SKILLS Orgainzed by: Department of Electronics & communication and Mechanical Engineering Students.",
+        "Open to all Second Year B.E Students of Electronics & communication and Mechanical Engineering will be participating",
+        "We look fowrard to your active participation"
+      ],
+      "image": "/assets/images/events/7d-ws.jpg",
+      "links": [
+        {
+          "label": "7 Days Workshop",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "24 Days Skill Development Program",
+      "details": [
+        "02 Mar 2026 to 26 Mar 2026",
+        "NB003 & GTTC Center SEACET",
+        "POWER SKILLS Orgainzed by: Department of AI&DS and Mechanical Engineering in association with GTTC.",
+        "Open to all Second Year B.E Students of AI&DS and Mechanical Engineering",
+        "We look fowrard to your active participation"
+      ],
+      "image": "/assets/images/events/24D-SDP.jpg",
+      "links": [
+        {
+          "label": "24 Days Skill Development Program",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "NAVADHARA-PROJECT EXPO",
+      "details": [
+        "07 Jan 2025",
+        "09:00 AM ECE Seminar Hall",
+        "Chief Guest Mr. K. N. Venkatesh - Senior Project Engineer & Programme Co-ordinator - SPP, KSCST, BLR, GoK",
+        "Guest of Honour Smt. Manjula Krishnappa - Chairperson, S.E.A. Group of Institutions Sri. D.T. Srinivas - South East Teachers Constituency & Secretary, S.E.A. Group of Institutions Smt. K. Poornima Srinivasa - Ex-MLA Hiriyur Constituency & CEO, S.E.A. Group of Institutions Smt. K. Anupama - Joint Secretary, S.E.A. Group of Institutions Dr Brijesha S Yadav - Trustee, S.E.A. Group of Institutions Ms. Vinisha S Yadav - Vice President, S.E.A. Group of Institutions Mr. Rohan R Yadav - Trustee, S.E.A. Group of Institutions Dr B. Venkata Narayan - Principal - SEACET Dr. Usha Desai - Dean R&D"
+      ],
+      "image": "/assets/images/events/NAVADHARA2025.jpg",
+      "links": [
+        {
+          "label": "NAVADHARA-PROJECT EXPO",
+          "href": "#"
+        }
+      ]
+    }
+  ],
+  "reasons": [
+    {
+      "title": "01. Innovation",
+      "description": "Innovation is key drive in today’s engineering world, It’s almost impossible to mention the words ‘higher education’ without ‘innovation’ following closely behind."
+    },
+    {
+      "title": "02. Strategies",
+      "description": "An effective engineering strategy starts with technical specifications that explain the reasoning behind a specific solution to a particular problem."
+    },
+    {
+      "title": "03. Promising Result",
+      "description": "Every student gets good placement well reputed and renowned companies, curriculum was excellent. College provide us internship for better future and experience."
+    },
+    {
+      "title": "04. Campus Infrastructure",
+      "description": "S.E.A Academy campus has a distinct, futuristic, and iconic design that is the result of innovative thought. Our campus is a marvel in many aspects!"
+    }
+  ],
+  "stats": [
+    {
+      "value": "25+",
+      "label": "Years of Experience",
+      "image": ""
+    },
+    {
+      "value": "410",
+      "label": "Successful Projects",
+      "image": ""
+    },
+    {
+      "value": "84",
+      "label": "Precious Awards",
+      "image": ""
+    },
+    {
+      "value": "17568",
+      "label": "Happy Students",
+      "image": "/assets/images/background/img-06.jpg"
+    },
+    {
+      "value": "1250",
+      "label": "Academic Students",
+      "image": "/assets/images/background/img-06.jpg"
+    },
+    {
+      "value": "38+",
+      "label": "Precious Awards",
+      "image": "/assets/images/background/img-06.jpg"
+    }
+  ],
+  "about": {
+    "title": "Our Highlights Welcome to S.E.A College of Engineering & Technology",
+    "paragraphs": [
+      "The South East Asian Education Trust Was Established in the yer 2000 with them main objective to provide academic excellence to all sections of the society. The trust focus on imparting quality education, disciplined integrated personality development, research, management skills to face the global challenges.",
+      "S.E.A College of Engineering and Technology (SEACET) is established by Founder Chairman Sri A.Krishnappa in the year 2007 under SEAET, offering world-class infrastructure and the Management is keen to uphold the traditional Indian values. The thrust here is to blend thoroughly the modern and the traditional. An effort is afoot in the institution not only to raise the self-esteem of the student but to train him to respect others also."
+    ],
+    "ctaHref": "#"
+  },
+  "coursesOffered": [
+    {
+      "category": "UG Courses",
+      "courses": [
+        {
+          "name": "Computer Science and Engineering",
+          "href": "/computer-science-and-engineering"
+        },
+        {
+          "name": "Information Science and Engineering",
+          "href": "/information-science-and-engineering"
+        },
+        {
+          "name": "Electronics and Communication Engineering",
+          "href": "/electronics-and-communication-engineering"
+        },
+        {
+          "name": "Mechanical Engineering",
+          "href": "/mechanical-engineering"
+        },
+        {
+          "name": "Civil Engineering",
+          "href": "/civil-engineering"
+        },
+        {
+          "name": "Artificial intelligence & Machine learning",
+          "href": "/artificial-intelligence-and-machine-learning"
+        },
+        {
+          "name": "CSE (IoT & Cyber Security including Blockchain Technology)",
+          "href": "/cse-iot-cyber-security-including-blockchain-technology"
+        },
+        {
+          "name": "Artificial intelligence & Data science",
+          "href": "/artificial-intelligence-and-data-science"
+        }
+      ]
+    },
+    {
+      "category": "PG Courses",
+      "courses": [
+        {
+          "name": "M-Tech - VLSI & CSE",
+          "href": "/vlsi"
+        },
+        {
+          "name": "MBA",
+          "href": "/mba"
+        }
+      ]
+    },
+    {
+      "category": "Research",
+      "courses": [
+        {
+          "name": "Computer Science and Engineering",
+          "href": "/research-computer-science-and-engineering"
+        },
+        {
+          "name": "Mechanical Engineering",
+          "href": "/research-mechanical-engineering"
+        },
+        {
+          "name": "Electronics and Communication Engineering",
+          "href": "/research-electronics-and-communication-engineering"
+        },
+        {
+          "name": "MBA",
+          "href": "/research-mba"
+        },
+        {
+          "name": "Chemistry",
+          "href": "/research-chemistry"
+        }
+      ]
+    }
+  ],
+  "popularCourses": [
+    {
+      "title": "Electronics And Communication Engineering",
+      "href": "/electronics-and-communication-engineering",
+      "image": "/assets/images/courses/ece.jpg"
+    },
+    {
+      "title": "Computer Science And Engineering",
+      "href": "/computer-science-and-engineering",
+      "image": "/assets/images/courses/cse.jpg"
+    },
+    {
+      "title": "Civil Engineering",
+      "href": "/civil-engineering",
+      "image": "/assets/images/courses/ce.jpg"
+    },
+    {
+      "title": "Mechanical Engineering",
+      "href": "/mechanical-engineering",
+      "image": "/assets/images/courses/me.jpg"
+    }
+  ],
+  "recruiters": [
+    {
+      "image": "/assets/images/brands/1/img-01.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-02.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-03.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-04.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-05.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-06.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-01.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-02.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-03.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-04.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-05.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-06.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-01.png",
+      "alt": "image description"
+    },
+    {
+      "image": "/assets/images/brands/1/img-02.png",
+      "alt": "image description"
+    }
+  ],
+  "hods": [
+    {
+      "name": "Dr. Nijaguna G S",
+      "role": "HOD - ISE",
+      "image": "/assets/images/faculties/F53.jpg",
+      "bio": []
+    },
+    {
+      "name": "Dr. Pradeep Kumar N S",
+      "role": "HOD - E&CE",
+      "image": "/assets/images/faculties/F47.jpg",
+      "bio": []
+    },
+    {
+      "name": "Mr. Nishanth L",
+      "role": "HOD - CE",
+      "image": "/assets/images/faculties/F38.jpg",
+      "bio": []
+    },
+    {
+      "name": "Mr Balakrishna M",
+      "role": "1st Year Co-Ordinator - Chemistry Cycle",
+      "image": "/assets/images/faculties/F79.jpg",
+      "bio": []
+    },
+    {
+      "name": "Dr. Naveen",
+      "role": "1st Year Co-Ordinator - Physics Cycle",
+      "image": "/assets/images/faculties/F26.jpg",
+      "bio": []
+    },
+    {
+      "name": "Dr. S B Anil Kumar",
+      "role": "HOD - MBA",
+      "image": "/assets/images/faculties/F58.jpg",
+      "bio": []
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "S.VIKRAM KUMAR",
+      "course": "MECHANICAL ENGINEERING",
+      "quote": "I am Vikram Kumar, and I am a happy B.E. Mechanical Engineering student at S.E.A.C.E.T., Bangalore. Feeling privileged to be a part of S.E.A.C.E.T. allows me to grow tremendously. The faculty would do everything in its power to mold a student's future. During my two years in S.E.A.C.E.T., Bangalore, I have gained a lot of knowledge and experience. I'm incredibly appreciative, respectful, and thankful to the department and all of the faculty. Their work helped me become a more skilled professional.",
+      "image": "/assets/images/testimonials/vikram-kumar.jpeg"
+    },
+    {
+      "name": "NIHAD",
+      "course": "(1SP19MBA21-2019-2021)",
+      "quote": "I studied MBA at S.E.A College of Engineering and Technology. The curriculum was well-rounded and covered a variety of topics. The professors were knowledgeable and helpful, and they were always willing to go the extra mile for their students. The facilities were well-equipped, and there were plenty of resources available for students to succeed. The student life was vibrant and active. There were many opportunities for students to get involved in extracurricular activities. The placement record was good, and many students were able to get jobs in their chosen field. Overall, I had a positive experience at S.E.A College of Engineering and Technology's MBA program. I would recommend it to other students who are interested in studying business.",
+      "image": "/assets/images/testimonials/NIHAD.jpg"
+    },
+    {
+      "name": "SINGARAVELU S",
+      "course": "MECHANICAL ENGINEERING",
+      "quote": "At S.E.A.C.E.T., Bangalore, academics, athletics, and campus placements are all given equal weight. Our instructors have extensive backgrounds and are experts in their fields. I can't wait to embark on this new path, and the placement department's assistance is essential to making it happen. There may be ups and downs, but if you are dedicated and persistent, you will succeed in your goals! I am grateful to S.E.A.C.E.T.-Bangalore for their assistance and encouragement during this process.",
+      "image": "/assets/images/testimonials/singervelu.jpeg"
+    },
+    {
+      "name": "TANISHA MAITY",
+      "course": "1SP21BA030 – (2021-2023)",
+      "quote": "Attending S.E.A College of Engineering and Technology and being part of the MBA department was an incredible journey. The college's welcoming environment and dedicated faculty made my learning experience truly outstanding. MBA department was transformative, providing me with both knowledge and the confidence to pursue my career goals and the professors of MBA department were not only experts in their fields but also friendly and supportive",
+      "image": "/assets/images/testimonials/TANISHAMAITY.jpg"
+    },
+    {
+      "name": "ARJUN DAS P V",
+      "course": "MECHANICAL ENGINEERING",
+      "quote": "Realizing my full potential has been made possible in large part through S.E.A.C.E.T.-Bangalore. The organization offers an excellent environment for learning that supports both academic and personal development. Extraordinary qualifications and a steadfast dedication to going above and beyond for students characterize the faculty members. S.E.A.C.E.T.-Bangalore is a top choice for anyone looking for an unmatched educational experience, and I heartily recommend it. Offering a wide range of programs, the Institute is a genuinely global-class institution. Furthermore, I credit the Institute's state-of-the-art resources and facilities for my academic performance.",
+      "image": "/assets/images/testimonials/arjun-das.jpeg"
+    },
+    {
+      "name": "DHANUSH S",
+      "course": "MECHANICAL ENGINEERING",
+      "quote": "A superb educational establishment, S.E.A.C.E.T.-Bangalore offers a wide range of programs to suit students' diverse interests. The campus features outstanding facilities that go above and above. During my stay here, I have had the honor of creating enduring connections and gaining information and abilities that will surely come in very handy for my future career endeavors.",
+      "image": "/assets/images/testimonials/dhanush.jpeg"
+    },
+    {
+      "name": "ULLAS G",
+      "course": "MECHANICAL ENGINEERING",
+      "quote": "Choosing S.E.A.C.E.T.-Bangalore to pursue my B.E. degree has been, without a question, the best academic choice I have ever made. The faculty at the Institute is outstanding; from the dean to each individual faculty member, they are very helpful and provide support for both extracurricular and academic endeavors. The assignments I completed in college turned out to be quite helpful in getting a job. The Institute offers a wide range of programs and is well-known for its world-class educational standards. Its cutting-edge resources and facilities have played a critical role in my academic success.",
+      "image": "/assets/images/testimonials/ullas.jpeg"
+    },
+    {
+      "name": "MANAS RAJ",
+      "course": "1SP20BA005-(2020-2022)",
+      "quote": "I am Manas Raj, an MBA Department 2022 Batch alumni from S.E.A College of Engineering & Technology, currently working as an Assistant Finance Associate at McKinsey & Company. I am really thankful to the college, faculty members & dynamic management for their faith in me to the fullest, and the personal growth, self-discovery, and unwavering support I received from the college have been instrumental in shaping me into the person I am today. As I stand at the cusp of a new chapter in my life, I am confident that the education and values instilled in me by SEACET have prepared me for the challenges and opportunities that lie ahead.",
+      "image": "/assets/images/testimonials/MANASRAJ.jpg"
+    }
+  ],
+  "recentEvents": [
+    {
+      "title": "FRESHERS’ DAY 2026–27",
+      "href": "#",
+      "image": "/assets/images/home_news/1.jpg",
+      "date": "31 Oct",
+      "meta": [],
+      "description": "S.E.A. College of Engineering and Technology, Bengaluru, a leading engineering institution in Bangalore, organized a grand Freshers’ Day Welcome..."
+    },
+    {
+      "title": "Industrial Visit to GTTC Centre of Excellence",
+      "href": "#",
+      "image": "/assets/images/home_news/2.jpg",
+      "date": "05 Oct",
+      "meta": [],
+      "description": "The Department of Mechanical Engineering, SEACET, Bengaluru, organized an industrial visit to the Government Tool Room & Training Centre, Bengaluru..."
+    }
+  ],
+  "principalMessage": {
+    "name": "Dr. Yogesh. G.S",
+    "designation": "Principal, S.E.A-CET",
+    "image": "/assets/images/team/principal.jpg",
+    "phone": "+91 9632897799",
+    "officePhone": "080-25613418",
+    "email": "principal.seacet@seaedu.ac.in",
+    "paragraphs": [
+      "Greetings from our Principal,",
+      "“Education is not merely about earning a degree; it is about discovering purpose, building character, and creating the ability to transform society through knowledge and innovation.”",
+      "S.E.A. College of Engineering and Technology (S.E.A.C.E.T.), one of the leading Engineering Colleges in Bangalore dedicated to nurturing future-ready professionals. Choosing engineering as a career is a significant milestone, and selecting the Best Engineering College in Bangalore is the first step toward achieving your aspirations.",
+      "As a premier Engineering College in Bengaluru, S.E.A.C.E.T. is committed to delivering Quality Engineering Education through academic excellence, innovation, and holistic development. Recognized as an AICTE Approved Engineering College in Bangalore and a VTU Affiliated Engineering College in Bangalore, our institution continuously strives to upholdthe highest standards of education. Accredited by NAAC and progressing towards NBA quality benchmarks.",
+      "Our institution believes that education extends far beyond the classrooms and textbooks. We provide a Digital Learning Environment where students are encouraged to think creatively, innovate confidently, and embrace lifelong learning. Through Outcome-Based Education (OBE), Experiential Learning, project-based education, research, internships, industrial visits and Skill Development, we prepare students to excel in an ever-evolving technological world.",
+      "As one of the Top Engineering Colleges in Bangalore, we focus on creating competent engineers with strong ethical values, leadership qualities, and social responsibility. Our Industry-Oriented Curriculum is supported by experienced faculty, modern laboratories, advanced infrastructure",
+      "Our strong Industry Collaborations, Internship Opportunities, Campus Recruitment initiatives, and Placement-Focused Engineering Education provide students with outstanding Career Development opportunities. By enhancing Employability Skills and strengthening our Industry Connections, we ensure graduates are well prepared for Global Career Opportunities in engineering and allied industries.",
+      "Beyond academics, our vibrant Engineering Campus in Bangalore offers numerous best opportunities through sports, cultural, professional bodies, technical clubs, leadership programs, and community engagement. These activities contribute to Holistic Student Development.",
+      "As a trusted Private Engineering College in Bangalore and a distinguished Engineering Institution in Bangalore, S.E.A.C.E.T. remains committed to provide world-class Career-Oriented Engineering Programs that inspire innovation, excellence, and lifelong learning. We take pride in being recognized among the Top Engineering Colleges in Bengaluru.",
+      "Dear students, It is my great pleasure to warmly welcome you to S.E.A. College of Engineering and Technology. As you begin this exciting journey with us, you will discover countless opportunities to learn, innovate, explore, and grow both academically and personally.",
+      "“Together, let us Learn, Innovate, Lead, and Serve Society.”",
+      "With Regards, Dr. Yogesh. G.S, Principal, S.E.A-CET, +91 9632897799 Office: 080-25613418 Email : principal.seacet@seaedu.ac.inÂ"
+    ]
+  }
+}

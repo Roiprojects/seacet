@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+
+  --color-navy-950: #061326;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #112d52;
+  --color-royal-700: #16468a;
+  --color-royal-600: #1d5bb3;
+  --color-gold-500: #eb1f22;
+  --color-gold-400: #ff4d4f;
+  --color-ivory-50: #faf8f5;
+  --color-ivory-100: #f3efe8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 540px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Marquee animation for announcements */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 45s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Infinite logo carousel */
+@keyframes logo-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logos {
+  display: flex;
+  width: max-content;
+  animation: logo-scroll 35s linear infinite;
+}
+
+.animate-logos:hover {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-scroll-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gallery-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-gallery-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: gallery-scroll-left 60s linear infinite;
+}
+
+.animate-gallery-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: gallery-scroll-right 60s linear infinite;
+}
+
+.animate-gallery-left:hover,
+.animate-gallery-right:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-logos,
+  .animate-gallery-left,
+  .animate-gallery-right {
+    animation: none;
+  }
+}

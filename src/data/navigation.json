@@ -1,0 +1,1038 @@
+{
+  "topBar": {
+    "accreditations": [
+      {
+        "label": "NAAC",
+        "href": "/naac"
+      },
+      {
+        "label": "AQAR",
+        "href": "/aqar"
+      },
+      {
+        "label": "IQAC",
+        "href": "/iqac"
+      },
+      {
+        "label": "IIC",
+        "href": "/iic"
+      },
+      {
+        "label": "NIRF",
+        "href": "/NIRF"
+      },
+      {
+        "label": "AUTONOMOUS",
+        "href": "#"
+      }
+    ],
+    "codes": [
+      "CET Code E153",
+      "COMED-K E109"
+    ],
+    "links": [
+      {
+        "label": "Campus Tour",
+        "href": "/campur-tour",
+        "external": false
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact-us",
+        "external": false
+      },
+      {
+        "label": "AICTE Scholarship",
+        "href": "https://www.aicte.gov.in/schemes/students-development-schemes",
+        "external": true
+      },
+      {
+        "label": "Careers",
+        "href": "https://docs.google.com/forms/d/e/1FAIpQLSf0SNspVR3CpPCGX5vqMNNxFxFS-e6lP3yRx3sX8FQUJYRIvQ/viewform",
+        "external": true
+      }
+    ],
+    "social": [
+      {
+        "platform": "facebook",
+        "href": "https://www.facebook.com/people/Sea-college-of-engineering-and-technology/61550206556080/?mibextid=9R9pXO"
+      },
+      {
+        "platform": "linkedin",
+        "href": "https://www.linkedin.com/company/sea-group-of-institution/"
+      },
+      {
+        "platform": "youtube",
+        "href": "https://youtube.com/@seaedu2023?si=cT8rTFZgaDQ0smNx"
+      },
+      {
+        "platform": "instagram",
+        "href": "https://instagram.com/sea_engineering_college?igshid=NTc4MTIwNjQ2YQ=="
+      },
+      {
+        "platform": "threads",
+        "href": "https://www.threads.net/@sea_group_of_institutions"
+      }
+    ]
+  },
+  "mainNav": [
+    {
+      "label": "Home",
+      "href": "/",
+      "external": false,
+      "isPdf": false,
+      "children": []
+    },
+    {
+      "label": "About",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "SEACET Overview",
+          "href": "/about-us",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Vision & Mission",
+          "href": "/vision-mission",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Founder",
+          "href": "/founder",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Board of Management",
+          "href": "/board-of-management",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Principal",
+          "href": "/principals-message",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Governing Council",
+          "href": "/governing-council",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Group of Institutions",
+          "href": "/group-of-institutions",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Academics",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "UG",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "Computer Science and Engineering",
+              "href": "/computer-science-and-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Information Science and Engineering",
+              "href": "/information-science-and-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Electronics and Communication Engineering",
+              "href": "/electronics-and-communication-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Mechanical Engineering",
+              "href": "/mechanical-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Civil Engineering",
+              "href": "/civil-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Artificial intelligence & Machine learning",
+              "href": "/artificial-intelligence-and-machine-learning",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "CSE (IoT & Cyber Security including Blockchain Technology)",
+              "href": "/cse-iot-cyber-security-including-blockchain-technology",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Basic Science",
+              "href": "/basic-science",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Agricultural Engineering",
+              "href": "/agricultural-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Artificial intelligence & Data Science",
+              "href": "/artificial-intelligence-and-data-science",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "PG",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "M-Tech",
+              "href": "#",
+              "external": false,
+              "isPdf": false,
+              "children": [
+                {
+                  "label": "Very Large-Scale Integration & Embedded System",
+                  "href": "/vlsi",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                },
+                {
+                  "label": "Computer Science and Engineering",
+                  "href": "/pg-computer-science-and-engineering",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "MBA",
+              "href": "#",
+              "external": false,
+              "isPdf": false,
+              "children": [
+                {
+                  "label": "MBA - DUAL SPECIALIZATION",
+                  "href": "/mba",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                },
+                {
+                  "label": "MARKETING",
+                  "href": "/mba",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                },
+                {
+                  "label": "Human Resource",
+                  "href": "/mba",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                },
+                {
+                  "label": "FINANCE & BUSINESS ANALYTICS",
+                  "href": "/mba",
+                  "external": false,
+                  "isPdf": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Research",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "Computer Science and Engineering",
+              "href": "/research-computer-science-and-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Mechanical Engineering",
+              "href": "/research-mechanical-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Electronics and Communication Engineering",
+              "href": "/research-electronics-and-communication-engineering",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "MBA",
+              "href": "/research-mba",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Chemistry",
+              "href": "/research-chemistry",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Mathematics",
+              "href": "/research-maths",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Admissions",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "Admission Overview",
+          "href": "/admission-overview",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Prospectus/Brochure",
+          "href": "/prospects-brochure",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Admisson Enquiry",
+          "href": "/admission-enquiry",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Research",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "R&D Activities",
+          "href": "/R&D-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Faculty Publications",
+          "href": "/faculty-publications",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Enrollment",
+          "href": "/enrollment",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Research Guides",
+          "href": "/research-guides",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Patents",
+          "href": "/Patents",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Placements",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "Placements Overview",
+          "href": "/placement-overview",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Placement Brochure",
+          "href": "/placement-brochure",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Placement Director's Message",
+          "href": "/placement-director-message",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Vision, Mission, Practice",
+          "href": "/vision-mission-practice",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Students Placement Report",
+          "href": "/students-placement-report",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Placement Statistics",
+          "href": "/placement-statistics",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Recruiting Companies",
+          "href": "/recruiting-companies",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Placement Training",
+          "href": "/placement-training",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Industrial collaboration",
+          "href": "/industrial-collaboration",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Photos",
+          "href": "/placement-photos",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Academic Activities",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "COMPUTER SCIENCE & ENGINEERING",
+          "href": "/cse-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "INFORMATION SCIENCE & ENGINEERING",
+          "href": "/information-science-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "ELECTRONICS & COMMUNICATION ENGINEERING",
+          "href": "/ece-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "MECHANICAL ENGINEERING",
+          "href": "/mech-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "CIVIL ENGINEERING",
+          "href": "/civil-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Artificial intelligence & Machine learning",
+          "href": "/artificia-intelligence-machine-learning-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Artificial intelligence & Data Science",
+          "href": "/artificial-intelligence-and-data-science-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Agricultural ENGINEERING",
+          "href": "/agricultural-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "MBA",
+          "href": "/mba-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Basic Science",
+          "href": "/basic-science-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "CSE (IoT)",
+          "href": "/cse-iot-academic-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Library & Information Centre",
+          "href": "/library-information-centre-activities",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Facilities",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "Hostel",
+          "href": "/hostel",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Library",
+          "href": "/library",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Data Center",
+          "href": "/data-center",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Sports & Fitness Center",
+          "href": "/sports-and-fitness-center",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Cultural",
+          "href": "/cultural",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Transport",
+          "href": "/transport",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Hospital",
+          "href": "/hospital",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Canteen",
+          "href": "/canteen",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "Life@S.E.A",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "S.E.A - Conferences",
+          "href": "/s.e.a-conference",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Sports Activities",
+          "href": "/sport-activity",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "NSS",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "About NSS",
+              "href": "/nss",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "NSS Activity",
+              "href": "/nss-activity",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Faculty Achievements",
+          "href": "/faculty-achievments",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Student Achievements",
+          "href": "/student-achievments",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Monthly Magazine",
+          "href": "/magazine",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Graduation Day",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "2024",
+              "href": "/graduation-day-2024",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "2023",
+              "href": "/graduation-day-2023",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Statutory Committee",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "Anti Ragging Committee",
+              "href": "/anti-ragging-committe",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Canteen Committee",
+              "href": "/canteen-committe",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Grievance Committee",
+              "href": "/Grievance-Committee",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "NSS Cell",
+              "href": "/nss-cell",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "ST/SC/OBC Cell",
+              "href": "/st-sc-obc-cell",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Women's Empowerment Committee",
+              "href": "/womens-empowerment-committe",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Testimonials",
+          "href": "/testimonials",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Alumni Talks",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Infrastructure",
+          "href": "#",
+          "external": false,
+          "isPdf": false,
+          "children": [
+            {
+              "label": "Campus Infrastructure",
+              "href": "/campus-infrastructure",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            },
+            {
+              "label": "Digital Infrastructure",
+              "href": "/digital-infrastructure",
+              "external": false,
+              "isPdf": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Toppers of the Year",
+          "href": "/toppers-of-the-year",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Women Empowerment Cell",
+          "href": "/wec-cell",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "VTU Examinations",
+          "href": "/assets/mandatory-documents/CoE-Exam-Committee-IQAC   Policy.pdf",
+          "external": false,
+          "isPdf": true,
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "News & Events",
+      "href": "/news-events",
+      "external": false,
+      "isPdf": false,
+      "children": []
+    },
+    {
+      "label": "Mandatory Documents",
+      "href": "#",
+      "external": false,
+      "isPdf": false,
+      "children": [
+        {
+          "label": "AICTE",
+          "href": "/aicte",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "VTU",
+          "href": "/vtu",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Rules & Regulations",
+          "href": "/rules-and-regulations",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "Calendar of events",
+          "href": "/calendar-of-events",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        },
+        {
+          "label": "ISO",
+          "href": "/iso",
+          "external": false,
+          "isPdf": false,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "logo": "/assets/images/logos/logo-04.png",
+    "address": "AYYAPPA NAGAR, DEVASANDRA MAIN ROAD, K.R. PURAM, BANGALORE- 560049 INDIA",
+    "phones": [
+      "+917353945999",
+      "080 25613418"
+    ],
+    "emails": [
+      "seaeduinfo@seaedu.ac.in",
+      "admissions@seaedu.ac.in"
+    ],
+    "social": [
+      {
+        "platform": "facebook",
+        "href": "https://www.facebook.com/people/Sea-college-of-engineering-and-technology/61550206556080/?mibextid=9R9pXO"
+      },
+      {
+        "platform": "linkedin",
+        "href": "https://www.linkedin.com/company/sea-group-of-institution/"
+      },
+      {
+        "platform": "youtube",
+        "href": "https://youtube.com/@seaedu2023?si=cT8rTFZgaDQ0smNx"
+      },
+      {
+        "platform": "instagram",
+        "href": "https://instagram.com/sea_engineering_college?igshid=NTc4MTIwNjQ2YQ=="
+      },
+      {
+        "platform": "threads",
+        "href": "https://www.threads.net/@sea_group_of_institutions"
+      }
+    ],
+    "columns": [
+      {
+        "title": "Quick Support",
+        "links": [
+          {
+            "label": "Admission Enquiry",
+            "href": "/admission-enquiry"
+          },
+          {
+            "label": "Student Grievance Committee",
+            "href": "/Grievance-Committee"
+          },
+          {
+            "label": "Anti Ragging Committee",
+            "href": "/anti-ragging-committe"
+          },
+          {
+            "label": "ST/SC/OBC Cell",
+            "href": "/st-sc-obc-cell"
+          },
+          {
+            "label": "Women's Empowerment Cell",
+            "href": "/womens-empowerment-committe"
+          },
+          {
+            "label": "Canteen Committee",
+            "href": "/canteen-committe"
+          }
+        ]
+      },
+      {
+        "title": "Useful Links",
+        "links": [
+          {
+            "label": "NAAC",
+            "href": "/naac"
+          },
+          {
+            "label": "AQAR",
+            "href": "#"
+          },
+          {
+            "label": "IQAC",
+            "href": "/iqac"
+          },
+          {
+            "label": "IIC",
+            "href": "/iic"
+          },
+          {
+            "label": "NIRF",
+            "href": "/NIRF"
+          },
+          {
+            "label": "Placement Contact",
+            "href": "/placement-contact"
+          }
+        ]
+      },
+      {
+        "title": "Facilities",
+        "links": [
+          {
+            "label": "Hostel",
+            "href": "/hostel"
+          },
+          {
+            "label": "Library",
+            "href": "/library"
+          },
+          {
+            "label": "Cultural",
+            "href": "/cultural"
+          },
+          {
+            "label": "Transportation",
+            "href": "/transport"
+          },
+          {
+            "label": "Hospital",
+            "href": "/hospital"
+          },
+          {
+            "label": "Canteen",
+            "href": "/canteen"
+          }
+        ]
+      }
+    ],
+    "barLinks": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About Us",
+        "href": "/about-us"
+      },
+      {
+        "label": "Admissions",
+        "href": "/admission-overview"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact-us"
+      }
+    ],
+    "copyright": "© Copyrights 2022. S.E.A Education Trust All Rights Reserved"
+  }
+}
