@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import BlockRenderer from "@/components/pages/BlockRenderer";
+import { MotionReveal } from "@/components/pages/InnerPagePrimitives";
 import type { PageBlock } from "@/types";
 
 export interface FacultyDetailSection {
@@ -105,38 +106,47 @@ export default function AcademicsExtraView({
     <div className="space-y-10">
       {/* Course Duration & Intake Strip */}
       {hasMeta && (
-        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#08387f]/15 bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-6 py-4 text-white shadow-sm">
-          {extra?.meta?.duration && (
-            <div className="flex items-center gap-3 pr-4 sm:border-r sm:border-white/20">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
-                <Clock className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                  Course Duration
-                </p>
-                <p className="text-sm font-extrabold text-white">
-                  {extra.meta.duration}
-                </p>
+        <MotionReveal>
+          <div className="relative flex flex-wrap items-center gap-4 overflow-hidden rounded-2xl border border-[#08387f]/15 bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-6 py-4.5 text-white shadow-md">
+            <div
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+              style={{
+                backgroundImage:
+                  "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+              }}
+            />
+            {extra?.meta?.duration && (
+              <div className="relative z-10 flex items-center gap-3 pr-4 sm:border-r sm:border-white/20">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                  <Clock className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
+                    Course Duration
+                  </p>
+                  <p className="text-sm font-extrabold text-white">
+                    {extra.meta.duration}
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
-          {extra?.meta?.intake && (
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
-                <Users className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-red-100">
-                  Intake Capacity
-                </p>
-                <p className="text-sm font-extrabold text-white">
-                  {extra.meta.intake}
-                </p>
+            )}
+            {extra?.meta?.intake && (
+              <div className="relative z-10 flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                  <Users className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-red-100">
+                    Intake Capacity
+                  </p>
+                  <p className="text-sm font-extrabold text-white">
+                    {extra.meta.intake}
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </MotionReveal>
       )}
 
       {/* Existing Migrated Department Content (Vision, Mission, POs, PEOs, PSOs, Syllabus, Timetables) */}
@@ -146,20 +156,30 @@ export default function AcademicsExtraView({
 
       {/* Head of the Department & Faculties */}
       {facultyMembers.length > 0 && (
-        <section className="space-y-6 border-t border-slate-200/80 pt-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-[#08387f] to-[#eb1f22]" />
-              <h2 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
-                {extra?.faculty?.heading || "Head of the Department & Faculties"}
-              </h2>
+        <MotionReveal>
+          <section className="space-y-6 pt-4">
+            <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+              <div
+                className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                style={{
+                  backgroundImage:
+                    "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                }}
+              />
+              <div className="relative z-10 flex items-center gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                  <GraduationCap className="h-5 w-5" />
+                </span>
+                <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  {extra?.faculty?.heading || "Head of the Department & Faculties"}
+                </h2>
+              </div>
+              <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
+                <Users className="h-3.5 w-3.5 text-red-200" />
+                {facultyMembers.length} Faculty{" "}
+                {facultyMembers.length === 1 ? "Member" : "Members"}
+              </span>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08387f]/10 px-3.5 py-1 text-xs font-extrabold text-[#08387f]">
-              <GraduationCap className="h-3.5 w-3.5 text-[#eb1f22]" />
-              {facultyMembers.length} Faculty{" "}
-              {facultyMembers.length === 1 ? "Member" : "Members"}
-            </span>
-          </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {facultyMembers.map((member, idx) => {
@@ -245,6 +265,7 @@ export default function AcademicsExtraView({
             })}
           </div>
         </section>
+        </MotionReveal>
       )}
 
       {/* Achievements */}
@@ -289,16 +310,23 @@ export default function AcademicsExtraView({
 
       {/* Achievements Tables (Rendered Above ACTIVITIES) */}
       {achievementsTables.map((tbl, tIdx) => (
-        <section
-          key={`ach-tbl-${tIdx}`}
-          className="space-y-4 border-t border-slate-200/80 pt-8"
-        >
-          <div className="flex items-center gap-3">
-            <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-[#eb1f22] to-[#08387f]" />
-            <h2 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
-              {tbl.heading || "Achievements"}
-            </h2>
-          </div>
+        <MotionReveal key={`ach-tbl-${tIdx}`}>
+          <section className="space-y-4 pt-4">
+            <div className="relative flex items-center gap-3.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+              <div
+                className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                style={{
+                  backgroundImage:
+                    "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                }}
+              />
+              <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                <Award className="h-5 w-5" />
+              </span>
+              <h2 className="relative z-10 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                {tbl.heading || "Achievements"}
+              </h2>
+            </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#08387f]/25 shadow-sm">
             <table className="w-full border-collapse text-left text-sm">
@@ -338,6 +366,7 @@ export default function AcademicsExtraView({
             </table>
           </div>
         </section>
+        </MotionReveal>
       ))}
 
       {/* Activity Cards (if any) */}
@@ -384,16 +413,23 @@ export default function AcademicsExtraView({
 
       {/* Activities Tables */}
       {activitiesTables.map((tbl, tIdx) => (
-        <section
-          key={tIdx}
-          className="space-y-4 border-t border-slate-200/80 pt-8"
-        >
-          <div className="flex items-center gap-3">
-            <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-[#08387f] to-[#eb1f22]" />
-            <h2 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
-              {tbl.heading || "ACTIVITIES"}
-            </h2>
-          </div>
+        <MotionReveal key={tIdx}>
+          <section className="space-y-4 pt-4">
+            <div className="relative flex items-center gap-3.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+              <div
+                className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                style={{
+                  backgroundImage:
+                    "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                }}
+              />
+              <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <h2 className="relative z-10 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                {tbl.heading || "ACTIVITIES"}
+              </h2>
+            </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#08387f]/25 shadow-sm">
             <table className="w-full border-collapse text-left text-sm">
@@ -433,6 +469,7 @@ export default function AcademicsExtraView({
             </table>
           </div>
         </section>
+        </MotionReveal>
       ))}
 
       {/* Faculty Full Profile Modal (Portaled to document.body) */}

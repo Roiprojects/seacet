@@ -13,6 +13,7 @@ import NssPageView from "@/components/pages/NssPageView";
 import AcademicsExtraView, {
   type AcademicsExtraEntry,
 } from "@/components/pages/AcademicsExtraView";
+import { HeroAnimateWrapper } from "@/components/pages/InnerPagePrimitives";
 import academicsExtraRaw from "@/data/academics-extra.json";
 
 const academicsExtraMap = academicsExtraRaw as Record<string, AcademicsExtraEntry>;
@@ -140,26 +141,42 @@ export default function InternalPageView({ page }: { page: PageContent }) {
   const missingDocs = Array.from(missingDocsSet);
 
   return (
-    <div className="bg-[#f8fafc] min-h-screen">
-      {/* Page Hero Banner (Clears Fixed Header, Seamless Gradient + Balanced Info) */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#061326] via-[#082556] to-[#08387f] pt-28 pb-12 text-white sm:pt-32 sm:pb-14">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#e8effa] via-[#f4f7fc] to-[#fdf2f3]">
+      {/* Subtle Background Ambient Decorative Canvas (Breaks any empty white look) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            "radial-gradient(#08387f 0.7px, transparent 0.7px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
+      {/* Page Hero Banner (Clears Fixed Header, Nano Banana Mesh Backdrop + Animated Content) */}
+      <section className="relative z-10 overflow-hidden bg-gradient-to-r from-[#061326] via-[#082556] to-[#08387f] pt-28 pb-12 text-white sm:pt-32 sm:pb-14">
         <div
-          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.14]"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-35 mix-blend-screen"
+          style={{
+            backgroundImage:
+              "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.12]"
           style={{
             backgroundImage:
               "url('/assets/images/campus/seacet-campus-building.jpg')",
           }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#061326]/95 via-[#082556]/85 to-[#08387f]/75" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-          }}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#061326]/92 via-[#082556]/80 to-[#08387f]/70" />
+        <img
+          src="/assets/images/illustrations/academic-crest-motif.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-8 bottom-2 hidden h-44 w-44 object-contain opacity-[0.10] lg:block"
         />
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#eb1f22]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#eb1f22]/25 blur-3xl" />
 
         {/* Large Editorial Page-Name Background Overlay Watermark (Centered in Banner) */}
         <div
@@ -183,7 +200,7 @@ export default function InternalPageView({ page }: { page: PageContent }) {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
+        <HeroAnimateWrapper className="relative z-10 mx-auto flex max-w-[1380px] flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             {/* Breadcrumbs */}
             <nav
@@ -211,13 +228,13 @@ export default function InternalPageView({ page }: { page: PageContent }) {
               {displayHeading}
             </h1>
             <div className="mt-4 flex items-center gap-2">
-              <span className="h-1 w-14 rounded-full bg-[#eb1f22]" />
-              <span className="h-1 w-4 rounded-full bg-white/40" />
+              <span className="h-1 w-16 rounded-full bg-[#eb1f22]" />
+              <span className="h-1 w-5 rounded-full bg-white/45" />
             </div>
           </div>
 
           {/* Right-Side Institutional Accreditation & Codes Pill */}
-          <div className="hidden shrink-0 items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 backdrop-blur-md lg:flex">
+          <div className="hidden shrink-0 items-center gap-4 rounded-2xl border border-white/20 bg-white/12 px-5 py-3.5 shadow-lg backdrop-blur-md lg:flex">
             <div className="text-right">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6b6d]">
                 NAAC B++ &bull; VTU Affiliated
@@ -234,18 +251,18 @@ export default function InternalPageView({ page }: { page: PageContent }) {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-        </div>
+        </HeroAnimateWrapper>
 
         {/* Bottom Red Accent Line */}
         <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#08387f] via-[#eb1f22] to-[#08387f]" />
       </section>
 
-      {/* Full-Width Centered Main Content */}
-      <section className="py-10 lg:py-14">
+      {/* Full-Width Centered Main Content (Frosted Depth over Brand-Tinted Backdrop) */}
+      <section className="relative z-10 py-10 lg:py-14">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
-          <div className="rounded-2xl border border-slate-200/90 bg-white shadow-sm">
-            <div className="h-1.5 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] via-[#0d4aa6] to-[#eb1f22]" />
-            <div className="p-6 sm:p-8 lg:p-10">
+          <div className="overflow-hidden rounded-3xl border border-[#08387f]/15 bg-white/85 shadow-[0_20px_50px_-12px_rgba(8,56,127,0.14)] backdrop-blur-md">
+            <div className="h-2 w-full bg-gradient-to-r from-[#061326] via-[#08387f] to-[#eb1f22]" />
+            <div className="p-5 sm:p-8 lg:p-10">
               {page.slug === "placement-overview" ? (
                 <PlacementOverviewView />
               ) : page.slug === "nss" ? (

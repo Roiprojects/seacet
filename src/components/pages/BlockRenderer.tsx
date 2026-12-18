@@ -23,7 +23,10 @@ import PdfViewerModal from "@/components/documents/PdfViewerModal";
 import {
   EditorialAccordion,
   HighlightNotice,
+  MotionReveal,
+  OutcomeCardGrid,
   StyledList,
+  getTopicIcon,
   type ListVariant,
 } from "@/components/pages/InnerPagePrimitives";
 
@@ -379,6 +382,20 @@ type AccordionGroup = {
   sections: AccordionSectionBlock[];
 };
 
+type OutcomeCardGridGroup = {
+  type: "outcome_card_grid";
+  items: Array<{
+    title: string;
+    body: PageBlock[];
+  }>;
+};
+
+type EditorialBandGroup = {
+  type: "editorial_band";
+  paragraphs: Array<Extract<PageBlock, { type: "paragraph" }>>;
+  tone: "navy" | "red";
+};
+
 type RenderItem =
   | PageBlock
   | PairedFeatureGroup
@@ -387,7 +404,9 @@ type RenderItem =
   | GalleryGridGroup
   | TitledImageRowGroup
   | AccordionGroup
-  | OverviewSplitGroup;
+  | OverviewSplitGroup
+  | OutcomeCardGridGroup
+  | EditorialBandGroup;
 
 function inferListVariant(
   headingContext: string,
@@ -673,9 +692,81 @@ function groupBlocksForAlignment(
     gIdx++;
   }
 
-  // Display all H3-H6 sections openly (no auto-collapsing into dropdowns)
+  // Group 2+ consecutive H5/H6 + body runs (POs, PEOs, PSOs, Key Points) into animated Icon Card Grids,
+  // and wrap runs of loose paragraphs in soft tinted editorial bands so pages never look like plain Word docs.
   void disableAutoAccordion;
-  return galleryOut;
+  const enriched: RenderItem[] = [];
+  let eIdx = 0;
+  let bandToggle = 0;
+
+  while (eIdx < galleryOut.length) {
+    const cur = galleryOut[eIdx];
+
+    // Group H5/H6 + paragraph/list pairs
+    if (cur.type === "heading" && cur.level >= 5) {
+      const cardRun: Array<{ title: string; body: PageBlock[] }> = [];
+      let scan = eIdx;
+      while (scan < galleryOut.length) {
+        const hItem = galleryOut[scan];
+        if (hItem.type !== "heading" || hItem.level < 5) break;
+        const body: PageBlock[] = [];
+        let bScan = scan + 1;
+        while (
+          bScan < galleryOut.length &&
+          (galleryOut[bScan].type === "paragraph" ||
+            galleryOut[bScan].type === "list")
+        ) {
+          body.push(galleryOut[bScan] as PageBlock);
+          bScan++;
+        }
+        if (body.length === 0) break;
+        cardRun.push({ title: hItem.text, body });
+        scan = bScan;
+      }
+
+      if (cardRun.length >= 2) {
+        enriched.push({ type: "outcome_card_grid", items: cardRun });
+        eIdx = scan;
+        continue;
+      }
+    }
+
+    // Group standalone regular paragraphs into soft tinted editorial bands
+    if (
+      cur.type === "paragraph" &&
+      !cur.links?.length &&
+      !(cur.text && isSpecialHighlightParagraph(cur.text))
+    ) {
+      const pRun: Array<Extract<PageBlock, { type: "paragraph" }>> = [cur];
+      let pScan = eIdx + 1;
+      while (pScan < galleryOut.length) {
+        const cand = galleryOut[pScan];
+        if (
+          cand.type === "paragraph" &&
+          !cand.links?.length &&
+          !(cand.text && isSpecialHighlightParagraph(cand.text))
+        ) {
+          pRun.push(cand);
+          pScan++;
+          continue;
+        }
+        break;
+      }
+      enriched.push({
+        type: "editorial_band",
+        paragraphs: pRun,
+        tone: bandToggle % 2 === 0 ? "navy" : "red",
+      });
+      bandToggle++;
+      eIdx = pScan;
+      continue;
+    }
+
+    enriched.push(cur);
+    eIdx++;
+  }
+
+  return enriched;
 }
 
 export default function BlockRenderer({
@@ -815,87 +906,183 @@ export default function BlockRenderer({
             />
           );
         }
-        if (block.type === "overview_split") {
+        if (block.type === "outcome_card_grid") {
           return (
-            <div
+            <OutcomeCardGrid
               key={idx}
-              className="grid grid-cols-1 items-start gap-8 border-b border-slate-200/80 pb-8 lg:grid-cols-12"
-            >
-              <div className="space-y-4 lg:col-span-7">
-                <div className="flex items-center gap-3 border-b border-slate-200/90 pb-2.5">
-                  <span className="h-6 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[#08387f] sm:text-[28px]">
-                    {block.heading}
-                  </h2>
-                </div>
-                <div className="space-y-3.5 text-[15px] leading-[1.75] text-slate-700">
-                  {block.body.map((b, bi) => {
-                    if (b.type === "heading") {
-                      return (
-                        <h3
-                          key={bi}
-                          className="pt-2 text-base font-extrabold uppercase tracking-wide text-[#eb1f22]"
-                        >
-                          {b.text}
-                        </h3>
-                      );
-                    }
-                    if (b.type === "paragraph") {
-                      return (
-                        <div key={bi} className="space-y-2">
-                          {b.text && <p>{b.text}</p>}
-                          {b.links && b.links.length > 0 && (
-                            <div className="flex flex-wrap gap-2">
-                              {b.links.map((lnk, li) => (
-                                <InlineLinkBadge
-                                  key={li}
-                                  link={lnk}
-                                  onPreviewPdf={(url, title) =>
-                                    setPdfModal({ url, title })
-                                  }
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    }
-                    if (b.type === "list") {
-                      return (
-                        <ul key={bi} className="space-y-2">
-                          {b.items.map((it, li) => (
-                            <li key={li} className="flex items-start gap-2.5">
-                              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
-                              <span>{it.text}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      );
-                    }
-                    return null;
-                  })}
-                </div>
-              </div>
+              columns={block.items.length % 2 === 0 && block.items.length <= 4 ? 2 : 3}
+              items={block.items.map((item) => ({
+                title: item.title,
+                content: (
+                  <div className="space-y-2">
+                    {item.body.map((b, bi) => {
+                      if (b.type === "paragraph") {
+                        return (
+                          <div key={bi} className="space-y-1.5">
+                            {b.text && <p>{b.text}</p>}
+                            {b.links && b.links.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {b.links.map((lnk, li) => (
+                                  <InlineLinkBadge
+                                    key={li}
+                                    link={lnk}
+                                    isMissing={missingSet.has(lnk.href)}
+                                    onPreviewPdf={(url, title) =>
+                                      setPdfModal({ url, title })
+                                    }
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+                      if (b.type === "list") {
+                        return (
+                          <div key={bi}>{renderStyledList(b, item.title)}</div>
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                ),
+              }))}
+            />
+          );
+        }
 
-              <div className="lg:sticky lg:top-28 lg:col-span-5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightbox({ items: [block.image], index: 0 })
-                  }
-                  className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-md transition-all hover:border-[#08387f]/35 hover:shadow-lg"
-                >
-                  <img
-                    src={block.image.src}
-                    alt={block.image.alt || block.heading}
-                    className="max-h-[460px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                  <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/85 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
-                    <ZoomIn className="h-4 w-4" />
-                  </span>
-                </button>
+        if (block.type === "editorial_band") {
+          const isNavy = block.tone === "navy";
+          return (
+            <MotionReveal key={idx}>
+              <div
+                className={`relative my-4 overflow-hidden rounded-2xl border p-5 shadow-2xs sm:p-6 ${
+                  isNavy
+                    ? "border-[#08387f]/18 bg-gradient-to-br from-[#f2f6fd] via-white to-[#eef4fc]"
+                    : "border-[#eb1f22]/18 bg-gradient-to-br from-[#fff5f6] via-white to-[#fdf2f2]"
+                }`}
+              >
+                <div
+                  className={`absolute inset-y-0 left-0 w-1.5 ${
+                    isNavy
+                      ? "bg-gradient-to-b from-[#08387f] to-[#1d5ec4]"
+                      : "bg-gradient-to-b from-[#a31d21] to-[#eb1f22]"
+                  }`}
+                />
+                <img
+                  src="/assets/images/illustrations/academic-crest-motif.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 object-contain opacity-[0.055]"
+                />
+                <div className="relative space-y-3 pl-2 text-[15.5px] leading-[1.8] text-slate-700">
+                  {block.paragraphs.map((p, pi) => (
+                    <p key={pi}>{p.text}</p>
+                  ))}
+                </div>
               </div>
-            </div>
+            </MotionReveal>
+          );
+        }
+
+        if (block.type === "overview_split") {
+          const OverviewIcon = getTopicIcon(block.heading);
+          return (
+            <MotionReveal key={idx}>
+              <div className="relative overflow-hidden rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#08387f] via-[#1d5ec4] to-[#eb1f22]" />
+                <img
+                  src="/assets/images/illustrations/academic-crest-motif.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-6 right-1/3 h-40 w-40 object-contain opacity-[0.05]"
+                />
+                <div className="relative grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+                  <div className="space-y-4 lg:col-span-7">
+                    <div className="flex items-center gap-3.5 border-b border-[#08387f]/15 pb-3.5">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#08387f] to-[#eb1f22] text-white shadow-sm">
+                        <OverviewIcon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#eb1f22]">
+                          SEACET Overview
+                        </span>
+                        <h2 className="text-2xl font-extrabold tracking-tight text-[#08387f] sm:text-[27px]">
+                          {block.heading}
+                        </h2>
+                      </div>
+                    </div>
+                    <div className="space-y-3.5 text-[15px] leading-[1.8] text-slate-700">
+                      {block.body.map((b, bi) => {
+                        if (b.type === "heading") {
+                          return (
+                            <h3
+                              key={bi}
+                              className="pt-2 text-base font-extrabold uppercase tracking-wide text-[#eb1f22]"
+                            >
+                              {b.text}
+                            </h3>
+                          );
+                        }
+                        if (b.type === "paragraph") {
+                          return (
+                            <div key={bi} className="space-y-2">
+                              {b.text && <p>{b.text}</p>}
+                              {b.links && b.links.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                  {b.links.map((lnk, li) => (
+                                    <InlineLinkBadge
+                                      key={li}
+                                      link={lnk}
+                                      isMissing={missingSet.has(lnk.href)}
+                                      onPreviewPdf={(url, title) =>
+                                        setPdfModal({ url, title })
+                                      }
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        }
+                        if (b.type === "list") {
+                          return (
+                            <ul key={bi} className="space-y-2">
+                              {b.items.map((it, li) => (
+                                <li key={li} className="flex items-start gap-2.5">
+                                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
+                                  <span>{it.text}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        return null;
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="lg:sticky lg:top-28 lg:col-span-5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightbox({ items: [block.image], index: 0 })
+                      }
+                      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-white bg-white p-1.5 shadow-lg transition-all hover:-translate-y-0.5 hover:border-[#08387f]/35 hover:shadow-xl"
+                    >
+                      <img
+                        src={block.image.src}
+                        alt={block.image.alt || block.heading}
+                        className="max-h-[460px] w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                      <span className="pointer-events-none absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#08387f]/90 text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                        <ZoomIn className="h-4 w-4" />
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </MotionReveal>
           );
         }
 
@@ -1089,24 +1276,34 @@ export default function BlockRenderer({
 
         if (block.type === "paired_feature_row") {
           return (
-            <div
-              key={idx}
-              className="my-4 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
-            >
-              {block.items.map((item, itemIdx) => (
-                <div
-                  key={itemIdx}
-                  className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md"
-                >
-                  <div className="h-1 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
-                  <div className="flex flex-1 flex-col items-center p-6 sm:p-8">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightbox({ items: [item.image], index: 0 })
-                      }
-                      className="group mb-5 flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 shadow-xs transition-all hover:border-[#08387f]/35 hover:shadow-md"
+            <MotionReveal key={idx}>
+              <div className="my-5 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+                {block.items.map((item, itemIdx) => {
+                  const isNavy = itemIdx % 2 === 0;
+                  return (
+                    <div
+                      key={itemIdx}
+                      className={`flex h-full flex-col overflow-hidden rounded-2xl border shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
+                        isNavy
+                          ? "border-[#08387f]/20 bg-gradient-to-br from-[#f3f7fe] via-white to-[#eef4fc]"
+                          : "border-[#eb1f22]/20 bg-gradient-to-br from-[#fff5f6] via-white to-[#fdf2f2]"
+                      }`}
                     >
+                      <div
+                        className={`h-1.5 w-full ${
+                          isNavy
+                            ? "bg-gradient-to-r from-[#08387f] to-[#1d5ec4]"
+                            : "bg-gradient-to-r from-[#a31d21] to-[#eb1f22]"
+                        }`}
+                      />
+                      <div className="flex flex-1 flex-col items-center p-6 sm:p-8">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightbox({ items: [item.image], index: 0 })
+                          }
+                          className="group mb-5 flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-xs transition-all hover:border-[#08387f]/35 hover:shadow-md"
+                        >
                       <img
                         src={item.image.src}
                         alt={item.image.alt || item.heading}
@@ -1169,8 +1366,10 @@ export default function BlockRenderer({
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+                    );
+                  })}
+              </div>
+            </MotionReveal>
           );
         }
 
@@ -1178,13 +1377,19 @@ export default function BlockRenderer({
           const isVisionMission =
             block.image.src.includes("/icons/") ||
             /vision|mission|core values/i.test(block.heading);
+          const FeatureIcon = getTopicIcon(block.heading || "feature");
+          const isNavyCard = idx % 2 === 0;
 
           return (
-            <div
-              key={idx}
-              className="my-4 rounded-2xl border border-slate-200 bg-white shadow-xs"
-            >
-              <div className="h-1 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+            <MotionReveal key={idx}>
+              <div
+                className={`my-5 overflow-hidden rounded-2xl border shadow-xs transition-all duration-300 hover:shadow-md ${
+                  isNavyCard
+                    ? "border-[#08387f]/20 bg-gradient-to-br from-[#f3f7fe] via-white to-[#eef4fc]"
+                    : "border-[#eb1f22]/20 bg-gradient-to-br from-[#fff5f6] via-white to-[#fdf2f2]"
+                }`}
+              >
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#08387f] via-[#1d5ec4] to-[#eb1f22]" />
               {isVisionMission ? (
                 <div className="flex flex-col items-center p-6 sm:p-8">
                   <button
@@ -1276,8 +1481,14 @@ export default function BlockRenderer({
 
                   <div className="space-y-3 md:col-span-7">
                     {block.heading && (
-                      <div className="flex items-center gap-2.5">
-                        <span className="h-5 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-xs ${
+                            isNavyCard ? "bg-[#08387f]" : "bg-[#eb1f22]"
+                          }`}
+                        >
+                          <FeatureIcon className="h-4.5 w-4.5" />
+                        </span>
                         <h3 className="text-xl font-extrabold tracking-tight text-[#08387f] sm:text-2xl">
                           {block.heading}
                         </h3>
@@ -1355,55 +1566,73 @@ export default function BlockRenderer({
                 </div>
               </div>
               )}
-            </div>
+              </div>
+            </MotionReveal>
           );
         }
 
         switch (block.type) {
           case "heading": {
+            lastHeading = block.text;
+            const HeadingIcon = getTopicIcon(block.text);
             if (block.level <= 2) {
               return (
-                <div
-                  key={idx}
-                  className="flex items-center gap-3 border-b border-slate-200/90 pt-4 pb-2.5"
-                >
-                  <span className="h-6 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[#08387f] sm:text-[28px]">
-                    {block.text}
-                  </h2>
-                </div>
+                <MotionReveal key={idx}>
+                  <div className="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                      style={{
+                        backgroundImage:
+                          "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                      }}
+                    />
+                    <div className="relative z-10 flex items-center gap-3.5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                        <HeadingIcon className="h-5 w-5" />
+                      </span>
+                      <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                        {block.text}
+                      </h2>
+                    </div>
+                  </div>
+                </MotionReveal>
               );
             }
             if (block.level === 3) {
               return (
-                <div
-                  key={idx}
-                  className="mt-4 flex items-center gap-2.5 rounded-r-xl border-l-4 border-[#eb1f22] bg-gradient-to-r from-[#08387f]/8 to-transparent px-4 py-2.5"
-                >
-                  <h3 className="text-lg font-extrabold tracking-tight text-[#08387f] sm:text-xl">
-                    {block.text}
-                  </h3>
-                </div>
+                <MotionReveal key={idx}>
+                  <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#08387f]/20 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#edf3fc] via-[#f7fafe] to-white px-5 py-3 shadow-2xs">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#08387f] text-white shadow-xs">
+                      <HeadingIcon className="h-4.5 w-4.5" />
+                    </span>
+                    <h3 className="text-lg font-extrabold tracking-tight text-[#08387f] sm:text-xl">
+                      {block.text}
+                    </h3>
+                  </div>
+                </MotionReveal>
               );
             }
             if (block.level >= 5) {
               return (
-                <h5
-                  key={idx}
-                  className="flex items-center gap-2 pt-2 text-[15px] font-extrabold text-[#a31d21]"
-                >
-                  <span className="text-[#eb1f22]">&raquo;</span>
-                  <span>{block.text}</span>
-                </h5>
+                <MotionReveal key={idx}>
+                  <h5 className="flex items-center gap-2.5 pt-2 text-[15.5px] font-extrabold text-[#a31d21]">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#eb1f22]/12 text-[#eb1f22]">
+                      <HeadingIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{block.text}</span>
+                  </h5>
+                </MotionReveal>
               );
             }
             return (
-              <h4
-                key={idx}
-                className="pt-1 text-base font-bold text-[#eb1f22] sm:text-lg"
-              >
-                {block.text}
-              </h4>
+              <MotionReveal key={idx}>
+                <h4 className="flex items-center gap-2.5 pt-2 text-base font-extrabold text-[#eb1f22] sm:text-lg">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#eb1f22] text-white shadow-2xs">
+                    <HeadingIcon className="h-4 w-4" />
+                  </span>
+                  <span>{block.text}</span>
+                </h4>
+              </MotionReveal>
             );
           }
 
