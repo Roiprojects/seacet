@@ -261,7 +261,7 @@ export default function InternalPageView({ page }: { page: PageContent }) {
       {/* Full-Width Centered Main Content (Frosted Depth over Brand-Tinted Backdrop) */}
       <section className="relative z-10 py-10 lg:py-14">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
-          <div className="overflow-hidden rounded-3xl border border-[#08387f]/15 bg-white/85 shadow-[0_20px_50px_-12px_rgba(8,56,127,0.14)] backdrop-blur-md">
+          <div className="overflow-x-clip rounded-3xl border border-[#08387f]/15 bg-white/85 shadow-[0_20px_50px_-12px_rgba(8,56,127,0.14)] backdrop-blur-md">
             <div className="h-2 w-full bg-gradient-to-r from-[#061326] via-[#08387f] to-[#eb1f22]" />
             <div className="p-5 sm:p-8 lg:p-10">
               {page.slug === "placement-overview" ? (

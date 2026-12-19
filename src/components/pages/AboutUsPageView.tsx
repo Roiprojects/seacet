@@ -546,12 +546,12 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
           return (
             <div
               key={m.name}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+              className="overflow-x-clip rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
             >
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
-              <div className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-8">
+              <div className="h-1.5 w-full rounded-t-2xl bg-gradient-to-r from-[#08387f] to-[#eb1f22]" />
+              <div className="grid grid-cols-1 items-start gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-8">
                 <div
-                  className={`lg:col-span-4 ${
+                  className={`lg:sticky lg:top-28 lg:col-span-4 ${
                     isReversed ? "lg:order-2" : "lg:order-1"
                   }`}
                 >

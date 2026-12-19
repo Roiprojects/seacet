@@ -1245,7 +1245,7 @@ export default function BlockRenderer({
             <MotionReveal key={idx}>
               <div
                 id={`sec-${idx}`}
-                className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8"
+                className="relative scroll-mt-24 overflow-x-clip rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8"
               >
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#08387f] via-[#1d5ec4] to-[#eb1f22]" />
                 <img
@@ -1330,7 +1330,7 @@ export default function BlockRenderer({
                       <img
                         src={block.image.src}
                         alt={block.image.alt || block.heading}
-                        className="max-h-[460px] w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                        className="h-auto w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                       <span className="pointer-events-none absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#08387f]/90 text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
                         <ZoomIn className="h-4 w-4" />
@@ -1640,7 +1640,7 @@ export default function BlockRenderer({
           return (
             <MotionReveal key={idx}>
               <div
-                className={`my-5 overflow-hidden rounded-2xl border shadow-xs transition-all duration-300 hover:shadow-md ${
+                className={`my-5 overflow-x-clip rounded-2xl border shadow-xs transition-all duration-300 hover:shadow-md ${
                   isNavyCard
                     ? "border-[#08387f]/20 bg-gradient-to-br from-[#f3f7fe] via-white to-[#eef4fc]"
                     : "border-[#eb1f22]/20 bg-gradient-to-br from-[#fff5f6] via-white to-[#fdf2f2]"
@@ -1707,7 +1707,7 @@ export default function BlockRenderer({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 items-center gap-7 p-6 sm:p-8 md:grid-cols-12">
+                <div className="grid grid-cols-1 items-start gap-7 p-6 sm:p-8 md:grid-cols-12">
                   <div className="flex justify-center md:sticky md:top-28 md:col-span-5">
                     <button
                       type="button"
@@ -1720,7 +1720,7 @@ export default function BlockRenderer({
                         src={block.image.src}
                         alt={block.image.alt || block.heading}
                         loading="lazy"
-                        className="max-h-80 w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="h-auto w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </button>
                   </div>
@@ -2015,7 +2015,7 @@ export default function BlockRenderer({
                       src={singleImg.src}
                       alt={singleImg.alt || "SEACET Image"}
                       loading="lazy"
-                      className="max-h-[440px] w-auto max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                      className="h-auto w-full max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                     />
                     <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#08387f]/80 text-white opacity-0 shadow-sm backdrop-blur-xs transition-opacity group-hover:opacity-100">
                       <ZoomIn className="h-4 w-4" />
