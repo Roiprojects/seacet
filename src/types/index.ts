@@ -98,6 +98,20 @@ export interface FormField {
   options: string[];
 }
 
+export interface CourseAcademicTabPane {
+  id: string;
+  label: string;
+  images: ImageItem[];
+  note?: string;
+}
+
+export interface CourseAcademicTabItem {
+  id: string;
+  label: string;
+  syllabusRows?: { title: string; href: string }[];
+  panes?: CourseAcademicTabPane[];
+}
+
 export type PageBlock =
   | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string; links: InlineLink[] }
@@ -107,7 +121,8 @@ export type PageBlock =
   | { type: "image_link"; src: string; alt: string; href: string; label: string }
   | { type: "link"; label: string; href: string; isPdf?: boolean; external?: boolean }
   | { type: "iframe"; src: string; title: string }
-  | { type: "form"; id: string; fields: FormField[] };
+  | { type: "form"; id: string; fields: FormField[] }
+  | { type: "course_academic_tabs"; tabs: CourseAcademicTabItem[] };
 
 export interface PageContent {
   slug: string;

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import type { PageBlock, ImageItem, InlineLink, FormField } from "@/types";
 import PdfViewerModal from "@/components/documents/PdfViewerModal";
+import CourseAcademicTabsSection from "@/components/pages/CourseAcademicTabsSection";
 import {
   EditorialAccordion,
   HighlightNotice,
@@ -383,7 +384,7 @@ type OverviewSplitGroup = {
   type: "overview_split";
   heading: string;
   body: PageBlock[];
-  image: ImageItem;
+  images: ImageItem[];
 };
 
 type PairedFeatureRowGroup = {
@@ -516,7 +517,8 @@ function groupBlocksForAlignment(
       const blk = blocks[k];
       if (
         blk.type === "images" &&
-        blk.items.length === 1 &&
+        blk.items.length >= 1 &&
+        blk.items.length <= 2 &&
         !blk.items[0].src.includes("/icons/")
       ) {
         imgIdx = k;
@@ -540,7 +542,7 @@ function groupBlocksForAlignment(
           type: "overview_split",
           heading: blocks[0].text,
           body: slice,
-          image: (blocks[imgIdx] as Extract<PageBlock, { type: "images" }>).items[0],
+          images: (blocks[imgIdx] as Extract<PageBlock, { type: "images" }>).items,
         });
         i = imgIdx + 1;
       }
@@ -1273,12 +1275,15 @@ export default function BlockRenderer({
                       {block.body.map((b, bi) => {
                         if (b.type === "heading") {
                           return (
-                            <h3
+                            <div
                               key={bi}
-                              className="pt-2 text-base font-extrabold uppercase tracking-wide text-[#eb1f22]"
+                              className="flex items-center gap-2.5 border-t border-[#08387f]/15 pt-4"
                             >
-                              {b.text}
-                            </h3>
+                              <span className="h-5 w-1.5 shrink-0 rounded-full bg-[#eb1f22]" />
+                              <h3 className="text-base font-extrabold tracking-wide text-[#08387f] sm:text-lg">
+                                {b.text}
+                              </h3>
+                            </div>
                           );
                         }
                         if (b.type === "paragraph") {
@@ -1304,13 +1309,36 @@ export default function BlockRenderer({
                         }
                         if (b.type === "list") {
                           return (
-                            <ul key={bi} className="space-y-2">
-                              {b.items.map((it, li) => (
-                                <li key={li} className="flex items-start gap-2.5">
-                                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
-                                  <span>{it.text}</span>
-                                </li>
-                              ))}
+                            <ul
+                              key={bi}
+                              className={`grid gap-2.5 ${
+                                b.items.length >= 6
+                                  ? "grid-cols-1 sm:grid-cols-2"
+                                  : "grid-cols-1"
+                              }`}
+                            >
+                              {b.items.map((it, li) => {
+                                const isNavy = li % 2 === 0;
+                                return (
+                                  <li
+                                    key={li}
+                                    className={`flex items-start gap-2.5 rounded-xl border bg-white/95 px-3.5 py-2.5 text-sm leading-snug text-slate-700 shadow-2xs ${
+                                      isNavy
+                                        ? "border-[#08387f]/15 border-l-2 border-l-[#08387f]"
+                                        : "border-[#eb1f22]/15 border-l-2 border-l-[#eb1f22]"
+                                    }`}
+                                  >
+                                    <CheckCircle2
+                                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                        isNavy
+                                          ? "text-[#08387f]"
+                                          : "text-[#eb1f22]"
+                                      }`}
+                                    />
+                                    <span>{it.text}</span>
+                                  </li>
+                                );
+                              })}
                             </ul>
                           );
                         }
@@ -1319,23 +1347,26 @@ export default function BlockRenderer({
                     </div>
                   </div>
 
-                  <div className="lg:sticky lg:top-28 lg:col-span-5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightbox({ items: [block.image], index: 0 })
-                      }
-                      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-white bg-white p-1.5 shadow-lg transition-all hover:-translate-y-0.5 hover:border-[#08387f]/35 hover:shadow-xl"
-                    >
-                      <img
-                        src={block.image.src}
-                        alt={block.image.alt || block.heading}
-                        className="h-auto w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <span className="pointer-events-none absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#08387f]/90 text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
-                        <ZoomIn className="h-4 w-4" />
-                      </span>
-                    </button>
+                  <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-5">
+                    {block.images.map((img, imgIdx) => (
+                      <button
+                        key={`${img.src}-${imgIdx}`}
+                        type="button"
+                        onClick={() =>
+                          setLightbox({ items: block.images, index: imgIdx })
+                        }
+                        className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-white bg-white p-1.5 shadow-lg transition-all hover:-translate-y-0.5 hover:border-[#08387f]/35 hover:shadow-xl"
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.alt || block.heading}
+                          className="h-auto w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                        <span className="pointer-events-none absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#08387f]/90 text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                          <ZoomIn className="h-4 w-4" />
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -2188,6 +2219,16 @@ export default function BlockRenderer({
           case "form":
             return (
               <DynamicFormBlock key={idx} id={block.id} fields={block.fields} />
+            );
+
+          case "course_academic_tabs":
+            return (
+              <CourseAcademicTabsSection
+                key={idx}
+                tabs={block.tabs}
+                missingDocs={missingDocs}
+                onOpenLightbox={(items, index) => setLightbox({ items, index })}
+              />
             );
 
           default:

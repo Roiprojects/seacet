@@ -296,11 +296,11 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
 
     return (
       <div className="space-y-10">
-        {/* Top Overview Split: Animated Narrative Cards + Sticky Full-Size Campus Image */}
+        {/* Top Overview Split: Animated Narrative Cards + Sticky Large Campus Image */}
         <MotionReveal>
-          <div className="relative overflow-x-clip rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8">
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-7">
+          <div className="relative overflow-x-clip rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-4 shadow-sm sm:p-6">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-6">
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md">
                   <div
                     className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
@@ -347,14 +347,14 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
                 </div>
               </div>
 
-              <div className="lg:sticky lg:top-28 lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border-2 border-white bg-white p-1.5 shadow-lg">
+              <div className="lg:sticky lg:top-24 lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border-2 border-white bg-white shadow-lg">
                   <img
                     src={campusImg}
                     alt="S.E.A. College of Engineering & Technology Campus"
-                    className="h-auto w-full rounded-xl object-contain"
+                    className="h-auto w-full object-contain"
                   />
-                  <div className="mt-1.5 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08387f] to-[#a31d21] px-4 py-2.5 text-xs font-bold text-white">
+                  <div className="flex items-center justify-between bg-gradient-to-r from-[#08387f] to-[#a31d21] px-5 py-3 text-xs font-bold text-white sm:text-sm">
                     <span>S.E.A. College of Engineering &amp; Technology</span>
                     <span className="text-red-100">Bengaluru</span>
                   </div>
@@ -387,24 +387,24 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
               </div>
 
               <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-                <div className="space-y-3 lg:col-span-8">
+                <div className="flex h-full flex-col gap-3 lg:col-span-7">
                   {aboutTrustParas.map((p, idx) => {
                     const isNavy = idx % 2 === 0;
                     return (
                       <div
                         key={idx}
-                        className={`flex items-start gap-3.5 rounded-2xl border p-4 shadow-2xs sm:p-5 ${
+                        className={`flex flex-1 items-center gap-4 rounded-2xl border p-5 shadow-2xs sm:p-6 ${
                           isNavy
                             ? "border-[#08387f]/18 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#f3f7fe] to-white"
                             : "border-[#eb1f22]/18 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff5f6] to-white"
                         }`}
                       >
                         <span
-                          className={`mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white ${
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${
                             isNavy ? "bg-[#08387f]" : "bg-[#eb1f22]"
                           }`}
                         >
-                          <HeartHandshake className="h-3.5 w-3.5" />
+                          <HeartHandshake className="h-4 w-4" />
                         </span>
                         <p className="text-[15px] leading-[1.75] text-slate-700">
                           {p}
@@ -414,17 +414,17 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
                   })}
                 </div>
 
-                <div className="flex flex-col justify-between rounded-2xl border border-[#08387f]/20 bg-gradient-to-br from-[#eef4fc] via-white to-[#fdf2f3] p-6 shadow-sm lg:col-span-4">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#08387f]/20 bg-gradient-to-br from-[#eef4fc] via-white to-[#fdf2f3] p-5 shadow-sm lg:col-span-5">
                   <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#08387f]/10 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#08387f]">
                     <Sparkles className="h-3 w-3 text-[#eb1f22]" />
                     South East Asian Education Trust
                   </span>
-                  <div className="my-4 flex flex-1 items-center justify-center">
+                  <div className="my-3 flex flex-1 items-center justify-center">
                     <img
                       src="/assets/images/illustrations/campus-excellence.png"
                       alt="S.E.A. Education Trust Legacy"
                       loading="lazy"
-                      className="max-h-52 w-auto object-contain"
+                      className="max-h-44 w-auto object-contain"
                     />
                   </div>
                   <p className="border-t border-slate-200/80 pt-3 text-center text-xs font-extrabold uppercase tracking-wider text-[#08387f]">

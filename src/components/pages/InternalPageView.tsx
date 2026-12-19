@@ -137,6 +137,8 @@ export default function InternalPageView({ page }: { page: PageContent }) {
     else if (b.type === "list") b.items.forEach((it) => it.links?.forEach((l) => checkDocHref(l.href)));
     else if (b.type === "table") {
       b.rows.forEach((r) => r.forEach((c) => c.links?.forEach((l) => checkDocHref(l.href))));
+    } else if (b.type === "course_academic_tabs") {
+      b.tabs.forEach((t) => t.syllabusRows?.forEach((r) => checkDocHref(r.href)));
     }
   }
   const missingDocs = Array.from(missingDocsSet);

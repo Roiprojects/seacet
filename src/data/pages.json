@@ -33,19 +33,6 @@
         "links": []
       },
       {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/courses/ce.jpg",
-            "alt": "image description"
-          },
-          {
-            "src": "/assets/images/courses/cv1.jpg",
-            "alt": "image description"
-          }
-        ]
-      },
-      {
         "type": "heading",
         "level": 6,
         "text": "Key Skills acquired during the Civil Engineering Program"
@@ -102,6 +89,19 @@
           {
             "text": "Understanding of contemporary issues in construction, environment, and urban development.",
             "links": []
+          }
+        ]
+      },
+      {
+        "type": "images",
+        "items": [
+          {
+            "src": "/assets/images/courses/ce.jpg",
+            "alt": "image description"
+          },
+          {
+            "src": "/assets/images/courses/cv1.jpg",
+            "alt": "image description"
           }
         ]
       },
@@ -352,135 +352,77 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "Civil 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/civil1/22-Scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Civil 2021 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/civil1/civschsyll-21.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Civil 2018 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/civil1/2018-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "src": "/assets/images/cv-time-table.jpg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "Civil 2022 Scheme",
+                "href": "/assets/mandatory-documents/civil1/22-Scheme.pdf"
+              },
+              {
+                "title": "Civil 2021 Syllabus",
+                "href": "/assets/mandatory-documents/civil1/civschsyll-21.pdf"
+              },
+              {
+                "title": "Civil 2018 Scheme",
+                "href": "/assets/mandatory-documents/civil1/2018-scheme.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "default",
+                "label": "Department Time Table",
+                "images": [
+                  {
+                    "src": "/assets/images/cv-time-table.jpg",
+                    "alt": "Time Table - Schedule"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
+              {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/CIVIL-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/Civil-5th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/Civil-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/CIVIL-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/Civil-5th-Sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/Civil-7th-Sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -783,6 +725,91 @@
         "type": "paragraph",
         "text": "To apply mathematical notion in computational tasks and software project development to produce quality products.",
         "links": []
+      },
+      {
+        "type": "course_academic_tabs",
+        "tabs": [
+          {
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
+              {
+                "title": "CSE Syllabus 2022 Scheme",
+                "href": "/assets/mandatory-documents/cse/2csessyll-2022.pdf"
+              },
+              {
+                "title": "CSE Syllabus 2021 Scheme",
+                "href": "/assets/mandatory-documents/cse/cssyll-2021.pdf"
+              },
+              {
+                "title": "CSE Syllabus 2018 Scheme",
+                "href": "/assets/mandatory-documents/cse/cse-syllabus-2018.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
+                "label": "Sem /Sec : VII A",
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-timetable-A.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII A"
+                  }
+                ]
+              },
+              {
+                "id": "talentedpeople",
+                "label": "Sem /Sec : VII B",
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-time-table-B.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
+              {
+                "id": "innovativeworks11",
+                "label": "Sem /Sec : III",
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
+              {
+                "id": "tabpanelkl",
+                "label": "Sem /Sec : V",
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-5th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
+              {
+                "id": "talentedpeople12",
+                "label": "Sem /Sec : VII",
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1014,190 +1041,91 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "CSE (IOT) 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse-iot/2csebctsyll2022.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE (IOT) 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse-iot/csebctsch2022.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE (IOT) 2021 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse-iot/cseiotisyll2021.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE (IOT) 2021 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse-iot/cseiotsch2021.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE (IOT) Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse-iot/ic.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem : VII",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "CSE (IOT) 2022 Syllabus",
+                "href": "/assets/mandatory-documents/cse-iot/2csebctsyll2022.pdf"
+              },
+              {
+                "title": "CSE (IOT) 2022 Scheme",
+                "href": "/assets/mandatory-documents/cse-iot/csebctsch2022.pdf"
+              },
+              {
+                "title": "CSE (IOT) 2021 Syllabus",
+                "href": "/assets/mandatory-documents/cse-iot/cseiotisyll2021.pdf"
+              },
+              {
+                "title": "CSE (IOT) 2021 Scheme",
+                "href": "/assets/mandatory-documents/cse-iot/cseiotsch2021.pdf"
+              },
+              {
+                "title": "CSE (IOT) Syllabus",
+                "href": "/assets/mandatory-documents/cse-iot/ic.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem : VII",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/S-1.jpg",
+                    "alt": "Time Table - Sem : VII"
+                  }
+                ]
+              },
+              {
+                "id": "innovativeworks2",
+                "label": "Sem /Sec : VII 2",
+                "images": [],
+                "note": "Schedule image needs to be uploaded for this section."
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
+          },
           {
-            "src": "/assets/images/S-1.jpg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/IOT-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/IOT-5th-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/IOT-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/IOT-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/IOT-5th-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/IOT-7th-Sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -1443,190 +1371,85 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "AIML 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/aiml/2aimlsyll2022.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "AIML 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/aiml/aimlsch2022.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "AIML 2021 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/aiml/aimlsch 2021.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "AIML 2021 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/aiml/aimlsyll2021.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "AIML Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/aiml/aiml.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem : VII",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "AIML 2022 Syllabus",
+                "href": "/assets/mandatory-documents/aiml/2aimlsyll2022.pdf"
+              },
+              {
+                "title": "AIML 2022 Scheme",
+                "href": "/assets/mandatory-documents/aiml/aimlsch2022.pdf"
+              },
+              {
+                "title": "AIML 2021 Scheme",
+                "href": "/assets/mandatory-documents/aiml/aimlsch 2021.pdf"
+              },
+              {
+                "title": "AIML 2021 Syllabus",
+                "href": "/assets/mandatory-documents/aiml/aimlsyll2021.pdf"
+              },
+              {
+                "title": "AIML Syllabus",
+                "href": "/assets/mandatory-documents/aiml/aiml.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem : VII",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/aiml-time-table.jpeg",
+                    "alt": "Time Table - Sem : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
+          },
           {
-            "src": "/assets/images/aiml-time-table.jpeg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/AIML-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/AIML-5th-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/AIML-7TH-SEM.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/AIML-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/AIML-5th-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/AIML-7TH-SEM.jpg",
-            "alt": ""
           }
         ]
       }
@@ -1921,167 +1744,87 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "CSE Syllabus 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse/2csessyll-2022.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE Syllabus 2021 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse/cssyll-2021.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "CSE Syllabus 2018 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/cse/cse-syllabus-2018.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem /Sec : VII A",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "CSE Syllabus 2022 Scheme",
+                "href": "/assets/mandatory-documents/cse/2csessyll-2022.pdf"
+              },
+              {
+                "title": "CSE Syllabus 2021 Scheme",
+                "href": "/assets/mandatory-documents/cse/cssyll-2021.pdf"
+              },
+              {
+                "title": "CSE Syllabus 2018 Scheme",
+                "href": "/assets/mandatory-documents/cse/cse-syllabus-2018.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem /Sec : VII A",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII B",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-timetable-A.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII A"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople",
                 "label": "Sem /Sec : VII B",
-                "href": "#talentedpeople",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-time-table-B.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII B"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/7th-sem-timetable-A.jpeg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/7th-sem-time-table-B.jpeg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-5th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/CSE-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/CSE-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/CSE-5th-Sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/CSE-7th-Sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -2373,205 +2116,95 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "ISE 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ise/ise-2022-syllabus.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ISE 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ise/ise-2022-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ISE 2021 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ise/ise-2021-syllabus.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ISE 2021 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ise/ise-2021-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ISE 2018 Scheme and Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ise/ise-2018-scheme-and-syllabus.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem /Sec : VII A",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "ISE 2022 Syllabus",
+                "href": "/assets/mandatory-documents/ise/ise-2022-syllabus.pdf"
+              },
+              {
+                "title": "ISE 2022 Scheme",
+                "href": "/assets/mandatory-documents/ise/ise-2022-scheme.pdf"
+              },
+              {
+                "title": "ISE 2021 Syllabus",
+                "href": "/assets/mandatory-documents/ise/ise-2021-syllabus.pdf"
+              },
+              {
+                "title": "ISE 2021 Scheme",
+                "href": "/assets/mandatory-documents/ise/ise-2021-scheme.pdf"
+              },
+              {
+                "title": "ISE 2018 Scheme and Syllabus",
+                "href": "/assets/mandatory-documents/ise/ise-2018-scheme-and-syllabus.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem /Sec : VII A",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII B",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-timetable-A.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII A"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople",
                 "label": "Sem /Sec : VII B",
-                "href": "#talentedpeople",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/7th-sem-time-table-B.jpeg",
+                    "alt": "Time Table - Sem /Sec : VII B"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/7th-sem-timetable-A.jpeg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/7th-sem-time-table-B.jpeg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ISE-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ISE-5th-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ISE-7th-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/ISE-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ISE-5th-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ISE-7th-sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -2836,201 +2469,101 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "Mech Syllabus 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mech/Mech- syllabus-2022-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mech 2022 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mech/Mech-2022-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mech Syllabus 2021 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mech/Mech-syllabus-2021-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mech Syllabus 2018 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mech/Mech-syllabus-2018-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "Mech Syllabus 2022 Scheme",
+                "href": "/assets/mandatory-documents/mech/Mech- syllabus-2022-scheme.pdf"
+              },
+              {
+                "title": "Mech 2022 Scheme",
+                "href": "/assets/mandatory-documents/mech/Mech-2022-scheme.pdf"
+              },
+              {
+                "title": "Mech Syllabus 2021 Scheme",
+                "href": "/assets/mandatory-documents/mech/Mech-syllabus-2021-scheme.pdf"
+              },
+              {
+                "title": "Mech Syllabus 2018 Scheme",
+                "href": "/assets/mandatory-documents/mech/Mech-syllabus-2018-scheme.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ME-CLA_1_1.jpg",
+                    "alt": "Time Table - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople",
                 "label": "Sem /Sec : V",
-                "href": "#talentedpeople",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec :VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ME-CLA_1_2.jpg",
+                    "alt": "Time Table - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "strongnetwork",
                 "label": "Sem /Sec :VII",
-                "href": "#strongnetwork",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ME-CLA_1_3.jpg",
+                    "alt": "Time Table - Sem /Sec :VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/ME-CLA_1_1.jpg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/ME-CLA_1_2.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ME-CLA_1_3.jpg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ME-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ME-5th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ME-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/ME-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ME-5th-Sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ME-7th-Sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -3380,182 +2913,97 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "ECE 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ece/ecsch.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ECE 2021 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ece/2ecesyll.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "ECE 2018 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/ece/ECE-2018-Syllabus.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "ECE 2022 Syllabus",
+                "href": "/assets/mandatory-documents/ece/ecsch.pdf"
+              },
+              {
+                "title": "ECE 2021 Syllabus",
+                "href": "/assets/mandatory-documents/ece/2ecesyll.pdf"
+              },
+              {
+                "title": "ECE 2018 Syllabus",
+                "href": "/assets/mandatory-documents/ece/ECE-2018-Syllabus.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ece-time-table2.jpg",
+                    "alt": "Time Table - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople",
                 "label": "Sem /Sec : V",
-                "href": "#talentedpeople",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ece-time-table.jpg",
+                    "alt": "Time Table - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople1",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople1",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ece-time-table1.jpg",
+                    "alt": "Time Table - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/ece-time-table2.jpg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/ece-time-table.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ece-time-table1.jpg",
-            "alt": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          {
-            "text": "Sem /Sec : III",
-            "links": [
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
               {
+                "id": "innovativeworks11",
                 "label": "Sem /Sec : III",
-                "href": "#innovativeworks11",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : V",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ECE-3rd-sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : III"
+                  }
+                ]
+              },
               {
+                "id": "tabpanelkl",
                 "label": "Sem /Sec : V",
-                "href": "#tabpanelkl",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem /Sec : VII",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ECE-5th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : V"
+                  }
+                ]
+              },
               {
+                "id": "talentedpeople12",
                 "label": "Sem /Sec : VII",
-                "href": "#talentedpeople12",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ECE-7th-Sem.jpg",
+                    "alt": "Academic Calendar - Sem /Sec : VII"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/ECE-3rd-sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ECE-5th-Sem.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ECE-7th-Sem.jpg",
-            "alt": ""
           }
         ]
       }
@@ -8471,190 +7919,117 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "MBA 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mba/2022-MBA.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "MBA 2020 Scheme",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mba/mba-2020-scheme.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "MBA 2018 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/mba/1.2.1_MBA_2018_CBCS.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Sem : IV",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
+                "title": "MBA 2022 Syllabus",
+                "href": "/assets/mandatory-documents/mba/2022-MBA.pdf"
+              },
+              {
+                "title": "MBA 2020 Scheme",
+                "href": "/assets/mandatory-documents/mba/mba-2020-scheme.pdf"
+              },
+              {
+                "title": "MBA 2018 Syllabus",
+                "href": "/assets/mandatory-documents/mba/1.2.1_MBA_2018_CBCS.pdf"
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "innovativeworks1",
                 "label": "Sem : IV",
-                "href": "#innovativeworks1",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : II",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba.jpg",
+                    "alt": "Time Table - Sem : IV"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks2",
                 "label": "Sem : II",
-                "href": "#innovativeworks2",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : IV/II (HOD)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba1.jpg",
+                    "alt": "Time Table - Sem : II"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks3",
                 "label": "Sem : IV/II (HOD)",
-                "href": "#innovativeworks3",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : IV/II (Dr. Prity Kumari)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba2.jpg",
+                    "alt": "Time Table - Sem : IV/II (HOD)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks4",
                 "label": "Sem : IV/II (Dr. Prity Kumari)",
-                "href": "#innovativeworks4",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : IV/II (Mrs NAVYASHREE H N)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba3.jpg",
+                    "alt": "Time Table - Sem : IV/II (Dr. Prity Kumari)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks5",
                 "label": "Sem : IV/II (Mrs NAVYASHREE H N)",
-                "href": "#innovativeworks5",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : IV/II (Mrs KASTURI B S)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba4.jpg",
+                    "alt": "Time Table - Sem : IV/II (Mrs NAVYASHREE H N)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks6",
                 "label": "Sem : IV/II (Mrs KASTURI B S)",
-                "href": "#innovativeworks6",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Sem : IV/II (Mrs S LISY)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/mba5.jpg",
+                    "alt": "Time Table - Sem : IV/II (Mrs KASTURI B S)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks7",
                 "label": "Sem : IV/II (Mrs S LISY)",
-                "href": "#innovativeworks7",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/mba6.jpg",
+                    "alt": "Time Table - Sem : IV/II (Mrs S LISY)"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/mba.jpg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/mba1.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba2.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba3.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba4.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba5.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba6.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/mba-calender.jpg",
-            "alt": ""
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
+              {
+                "id": "default",
+                "label": "Academic Calendar",
+                "images": [
+                  {
+                    "src": "/assets/images/mba-calender.jpg",
+                    "alt": "Academic Calendar - Schedule"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -53502,676 +52877,233 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "Engineering Chemistry",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21che22.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Math 1",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21mat11.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Math 2",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21mat21.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Math 3",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21mat31.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Math 4",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21MAT41.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Mathematics for Science",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21MATCS41.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Mathematics for Diploma",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21matdip31.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Mathematics for Diploma 3rd Sem",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21matdip31.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Mathematics for Diploma 4th Sem",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21matdip41.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics Syllabus for Mechanical Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21MATME41.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Physics",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/21phy12.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering Physics Group",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/2018-scheme-(1).pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Civil Engineering and Allied Branches(Chemistry Group)",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BCHEC102-(1).pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Electrical and Elecrtonics Engineering and Allied Branches(Chemistry Group)",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BCHEE102-(1).pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mechanical Engineering and Allied Branches(Chemistry Group)",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BCHEM102-(1).pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Computer Science Engineering and Allied Branches(Chemistry Group)",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BCHES102-(1).pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-II for Civil Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATC101.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-II for Civil Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATC201.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-I for Electrical and Electronics Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATE101.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-II for Electrical and Electronics Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATE201.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-II for Mechanical Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATM201.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-I for Computer Science Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATS101.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Mathematics-II for Computer Science Engineering",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BMATS201.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Applied Physics for CV Stream",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BPHYC102.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Applied Physics for EEE Stream",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BPHYE102.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Applied Physics for ME Stream",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BPHYM102.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ],
-          [
-            {
-              "text": "Applied Physics for CSE Stream",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/basic/BPHYS102.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "text": "Physics Cycle Sem 1 : Sec A (CSE-1)",
-            "links": [
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
               {
-                "label": "Physics Cycle Sem 1 : Sec A (CSE-1)",
-                "href": "#innovativeworks1",
-                "isPdf": false,
-                "external": false
+                "title": "Engineering Chemistry",
+                "href": "/assets/mandatory-documents/basic/21che22.pdf"
+              },
+              {
+                "title": "Engineering Math 1",
+                "href": "/assets/mandatory-documents/basic/21mat11.pdf"
+              },
+              {
+                "title": "Engineering Math 2",
+                "href": "/assets/mandatory-documents/basic/21mat21.pdf"
+              },
+              {
+                "title": "Engineering Math 3",
+                "href": "/assets/mandatory-documents/basic/21mat31.pdf"
+              },
+              {
+                "title": "Engineering Math 4",
+                "href": "/assets/mandatory-documents/basic/21MAT41.pdf"
+              },
+              {
+                "title": "Engineering Mathematics for Science",
+                "href": "/assets/mandatory-documents/basic/21MATCS41.pdf"
+              },
+              {
+                "title": "Engineering Mathematics for Diploma",
+                "href": "/assets/mandatory-documents/basic/21matdip31.pdf"
+              },
+              {
+                "title": "Engineering Mathematics for Diploma 3rd Sem",
+                "href": "/assets/mandatory-documents/basic/21matdip31.pdf"
+              },
+              {
+                "title": "Engineering Mathematics for Diploma 4th Sem",
+                "href": "/assets/mandatory-documents/basic/21matdip41.pdf"
+              },
+              {
+                "title": "Mathematics Syllabus for Mechanical Engineering",
+                "href": "/assets/mandatory-documents/basic/21MATME41.pdf"
+              },
+              {
+                "title": "Engineering Physics",
+                "href": "/assets/mandatory-documents/basic/21phy12.pdf"
+              },
+              {
+                "title": "Engineering Physics Group",
+                "href": "/assets/mandatory-documents/basic/2018-scheme-(1).pdf"
+              },
+              {
+                "title": "Civil Engineering and Allied Branches(Chemistry Group)",
+                "href": "/assets/mandatory-documents/basic/BCHEC102-(1).pdf"
+              },
+              {
+                "title": "Electrical and Elecrtonics Engineering and Allied Branches(Chemistry Group)",
+                "href": "/assets/mandatory-documents/basic/BCHEE102-(1).pdf"
+              },
+              {
+                "title": "Mechanical Engineering and Allied Branches(Chemistry Group)",
+                "href": "/assets/mandatory-documents/basic/BCHEM102-(1).pdf"
+              },
+              {
+                "title": "Computer Science Engineering and Allied Branches(Chemistry Group)",
+                "href": "/assets/mandatory-documents/basic/BCHES102-(1).pdf"
+              },
+              {
+                "title": "Mathematics-II for Civil Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATC101.pdf"
+              },
+              {
+                "title": "Mathematics-II for Civil Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATC201.pdf"
+              },
+              {
+                "title": "Mathematics-I for Electrical and Electronics Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATE101.pdf"
+              },
+              {
+                "title": "Mathematics-II for Electrical and Electronics Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATE201.pdf"
+              },
+              {
+                "title": "Mathematics-II for Mechanical Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATM201.pdf"
+              },
+              {
+                "title": "Mathematics-I for Computer Science Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATS101.pdf"
+              },
+              {
+                "title": "Mathematics-II for Computer Science Engineering",
+                "href": "/assets/mandatory-documents/basic/BMATS201.pdf"
+              },
+              {
+                "title": "Applied Physics for CV Stream",
+                "href": "/assets/mandatory-documents/basic/BPHYC102.pdf"
+              },
+              {
+                "title": "Applied Physics for EEE Stream",
+                "href": "/assets/mandatory-documents/basic/BPHYE102.pdf"
+              },
+              {
+                "title": "Applied Physics for ME Stream",
+                "href": "/assets/mandatory-documents/basic/BPHYM102.pdf"
+              },
+              {
+                "title": "Applied Physics for CSE Stream",
+                "href": "/assets/mandatory-documents/basic/BPHYS102.pdf"
               }
             ]
           },
           {
-            "text": "Physics Cycle Sem 1 : Sec B (ISE)",
-            "links": [
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
               {
+                "id": "innovativeworks1",
+                "label": "Physics Cycle Sem 1 : Sec A (CSE-1)",
+                "images": [
+                  {
+                    "src": "/assets/images/pcycle.jpg",
+                    "alt": "Time Table - Physics Cycle Sem 1 : Sec A (CSE-1)"
+                  }
+                ]
+              },
+              {
+                "id": "innovativeworks2",
                 "label": "Physics Cycle Sem 1 : Sec B (ISE)",
-                "href": "#innovativeworks2",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Physics Cycle Sem 1 : Sec C (IOT)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/pcycle1.jpg",
+                    "alt": "Time Table - Physics Cycle Sem 1 : Sec B (ISE)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks3",
                 "label": "Physics Cycle Sem 1 : Sec C (IOT)",
-                "href": "#innovativeworks3",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Physics Cycle Sem 1 : Sec D (DS)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/pcycle2.jpg",
+                    "alt": "Time Table - Physics Cycle Sem 1 : Sec C (IOT)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks4",
                 "label": "Physics Cycle Sem 1 : Sec D (DS)",
-                "href": "#innovativeworks4",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Physics Cycle Sem 1 : Sec A (CSE-1)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/pcycle3.jpg",
+                    "alt": "Time Table - Physics Cycle Sem 1 : Sec D (DS)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks5",
                 "label": "Physics Cycle Sem 1 : Sec A (CSE-1)",
-                "href": "#innovativeworks5",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Chemistry Cycle Sem 1 : Sec E (CSE-2)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/pcycle4.jpg",
+                    "alt": "Time Table - Physics Cycle Sem 1 : Sec A (CSE-1)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks6",
                 "label": "Chemistry Cycle Sem 1 : Sec E (CSE-2)",
-                "href": "#innovativeworks6",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Chemistry Cycle Sem 1 : Sec F (AIML)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ccycle1.jpg",
+                    "alt": "Time Table - Chemistry Cycle Sem 1 : Sec E (CSE-2)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks7",
                 "label": "Chemistry Cycle Sem 1 : Sec F (AIML)",
-                "href": "#innovativeworks7",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Chemistry Cycle Sem 1 : Sec G (ECE)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ccycle2.jpg",
+                    "alt": "Time Table - Chemistry Cycle Sem 1 : Sec F (AIML)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks8",
                 "label": "Chemistry Cycle Sem 1 : Sec G (ECE)",
-                "href": "#innovativeworks8",
-                "isPdf": false,
-                "external": false
-              }
-            ]
-          },
-          {
-            "text": "Chemistry Cycle Sem 1 : Sec H (ME/AG/CV)",
-            "links": [
+                "images": [
+                  {
+                    "src": "/assets/images/ccycle3.jpg",
+                    "alt": "Time Table - Chemistry Cycle Sem 1 : Sec G (ECE)"
+                  }
+                ]
+              },
               {
+                "id": "innovativeworks9",
                 "label": "Chemistry Cycle Sem 1 : Sec H (ME/AG/CV)",
-                "href": "#innovativeworks9",
-                "isPdf": false,
-                "external": false
+                "images": [
+                  {
+                    "src": "/assets/images/ccycle4.jpg",
+                    "alt": "Time Table - Chemistry Cycle Sem 1 : Sec H (ME/AG/CV)"
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
-          {
-            "src": "/assets/images/pcycle.jpg",
-            "alt": ""
           },
           {
-            "src": "/assets/images/pcycle1.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/pcycle2.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/pcycle3.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/pcycle4.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ccycle1.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ccycle2.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ccycle3.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/ccycle4.jpg",
-            "alt": ""
-          },
-          {
-            "src": "/assets/images/basic-science.jpg",
-            "alt": ""
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
+              {
+                "id": "default",
+                "label": "Academic Calendar",
+                "images": [
+                  {
+                    "src": "/assets/images/basic-science.jpg",
+                    "alt": "Academic Calendar - Schedule"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -55047,45 +53979,49 @@
         "links": []
       },
       {
-        "type": "table",
-        "headers": [
-          [
-            "Details",
-            "Download"
-          ]
-        ],
-        "rows": [
-          [
-            {
-              "text": "Agriculture 2022 Syllabus",
-              "links": [],
-              "images": []
-            },
-            {
-              "text": "Download",
-              "links": [
-                {
-                  "label": "Download",
-                  "href": "/assets/mandatory-documents/agri/Agri-syllbus-22-23.pdf",
-                  "isPdf": true,
-                  "external": false
-                }
-              ],
-              "images": []
-            }
-          ]
-        ]
-      },
-      {
-        "type": "images",
-        "items": [
+        "type": "course_academic_tabs",
+        "tabs": [
           {
-            "src": "/assets/images/AG-odd-sem-23-24.jpg",
-            "alt": ""
+            "id": "syllabus",
+            "label": "Syllabus",
+            "syllabusRows": [
+              {
+                "title": "Agriculture 2022 Syllabus",
+                "href": "/assets/mandatory-documents/agri/Agri-syllbus-22-23.pdf"
+              }
+            ]
           },
           {
-            "src": "/assets/images/agri.jpg",
-            "alt": ""
+            "id": "time",
+            "label": "Time Table",
+            "panes": [
+              {
+                "id": "default",
+                "label": "Department Time Table",
+                "images": [
+                  {
+                    "src": "/assets/images/AG-odd-sem-23-24.jpg",
+                    "alt": "Time Table - Schedule"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cale",
+            "label": "Academic Calendar",
+            "panes": [
+              {
+                "id": "default",
+                "label": "Academic Calendar",
+                "images": [
+                  {
+                    "src": "/assets/images/agri.jpg",
+                    "alt": "Academic Calendar - Schedule"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

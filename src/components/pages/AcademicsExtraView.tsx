@@ -181,83 +181,122 @@ export default function AcademicsExtraView({
               </span>
             </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {facultyMembers.map((member, idx) => {
               const isHod = /\bhod\b|head/i.test(member.role);
               return (
                 <article
                   key={`${member.name}-${idx}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#08387f]/35 hover:shadow-lg"
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl ${
+                    isHod
+                      ? "border-[#eb1f22]/30 bg-gradient-to-b from-[#fff5f6] via-white to-white hover:border-[#eb1f22]/55"
+                      : "border-[#08387f]/20 bg-gradient-to-b from-[#f3f7fe] via-white to-white hover:border-[#08387f]/45"
+                  }`}
                 >
+                  {/* Studio Decorative Top Banner */}
                   <div
-                    className={`h-1.5 w-full ${
+                    className={`relative h-16 w-full overflow-hidden ${
                       isHod
-                        ? "bg-gradient-to-r from-[#eb1f22] to-[#08387f]"
-                        : "bg-gradient-to-r from-[#08387f] to-[#1d5ec4]"
+                        ? "bg-gradient-to-r from-[#7b1113] via-[#a31d21] to-[#08387f]"
+                        : "bg-gradient-to-r from-[#061326] via-[#08387f] to-[#1d5ec4]"
                     }`}
-                  />
-
-                  {/* Portrait Container */}
-                  <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-slate-50">
-                    {member.photo ? (
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#08387f]/10 via-slate-100 to-[#eb1f22]/10">
-                        <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#08387f] text-2xl font-extrabold text-white shadow-md">
-                          {getInitials(member.name)}
-                        </span>
-                        <span className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                          Photo Pending
-                        </span>
-                      </div>
-                    )}
-
-                    {member.role && (
-                      <span
-                        className={`absolute bottom-2.5 left-2.5 rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm ${
-                          isHod ? "bg-[#eb1f22]" : "bg-[#08387f]/90"
-                        }`}
-                      >
-                        {member.role}
-                      </span>
-                    )}
+                  >
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                      style={{
+                        backgroundImage:
+                          "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                      }}
+                    />
+                    <span
+                      className={`absolute top-2.5 right-3 rounded-full px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-xs ${
+                        isHod
+                          ? "bg-[#eb1f22] text-white shadow-xs"
+                          : "bg-white/15 text-blue-100"
+                      }`}
+                    >
+                      {isHod ? "HOD" : "Faculty"}
+                    </span>
                   </div>
 
-                  {/* Card Info */}
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <h3 className="text-base font-extrabold leading-snug text-[#08387f] transition-colors group-hover:text-[#eb1f22]">
-                        {member.name}
-                      </h3>
+                  {/* Centered 1:1 Crisp Native Portrait Medallion (No Upscaling Blur) */}
+                  <div className="relative z-10 -mt-11 flex justify-center px-4">
+                    <div
+                      className={`h-[169px] w-[160px] shrink-0 overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-md ring-2 transition-transform duration-300 group-hover:shadow-lg ${
+                        isHod ? "ring-[#eb1f22]/30" : "ring-[#08387f]/20"
+                      }`}
+                    >
+                      {member.photo ? (
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          loading="lazy"
+                          className="h-full w-full bg-white object-contain object-top"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#08387f]/10 via-slate-50 to-[#eb1f22]/10">
+                          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#08387f] text-xl font-extrabold text-white shadow-sm">
+                            {getInitials(member.name)}
+                          </span>
+                          <span className="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Photo Pending
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
-                      <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
-                        {member.email && (
-                          <div className="flex items-center gap-1.5 truncate">
-                            <Mail className="h-3.5 w-3.5 shrink-0 text-[#eb1f22]" />
-                            <span className="truncate">{member.email}</span>
-                          </div>
-                        )}
-                        {member.joiningDate && (
-                          <div className="flex items-center gap-1.5">
-                            <Calendar className="h-3.5 w-3.5 shrink-0 text-[#08387f]" />
-                            <span>Joined: {member.joiningDate}</span>
+                  {/* Centered Identity & Details */}
+                  <div className="flex flex-1 flex-col justify-between px-4 pt-4 pb-5 text-center">
+                    <div className="space-y-2.5">
+                      <div>
+                        <h3 className="text-base font-extrabold leading-snug text-[#08387f] transition-colors group-hover:text-[#eb1f22]">
+                          {member.name}
+                        </h3>
+                        {member.role && (
+                          <div className="mt-1.5 flex justify-center">
+                            <span
+                              className={`inline-block rounded-full px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide ${
+                                isHod
+                                  ? "bg-[#eb1f22]/10 text-[#b91c1c]"
+                                  : "bg-[#08387f]/8 text-[#08387f]"
+                              }`}
+                            >
+                              {member.role}
+                            </span>
                           </div>
                         )}
                       </div>
+
+                      {(member.email || member.joiningDate) && (
+                        <div className="space-y-1.5 border-t border-slate-100 pt-2.5 text-xs text-slate-600">
+                          {member.email && (
+                            <div className="flex items-center justify-center gap-1.5 truncate px-1">
+                              <Mail className="h-3.5 w-3.5 shrink-0 text-[#eb1f22]" />
+                              <span className="truncate">{member.email}</span>
+                            </div>
+                          )}
+                          {member.joiningDate && (
+                            <div className="flex items-center justify-center gap-1.5 text-slate-500">
+                              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#08387f]" />
+                              <span>Joined: {member.joiningDate}</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setSelectedFaculty(member)}
-                      className="mt-4 inline-flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#08387f] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#eb1f22]"
+                      className={`mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider transition-all ${
+                        isHod
+                          ? "bg-gradient-to-r from-[#eb1f22] to-[#b91c1c] text-white shadow-xs hover:from-[#08387f] hover:to-[#08387f]"
+                          : "border border-[#08387f]/25 bg-white text-[#08387f] shadow-2xs hover:border-[#eb1f22] hover:bg-[#08387f] hover:text-white"
+                      }`}
                     >
                       <span>View Full Profile</span>
-                      <ChevronRight className="h-4 w-4" />
+                      <ChevronRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </article>
