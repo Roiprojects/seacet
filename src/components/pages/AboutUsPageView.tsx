@@ -3,15 +3,17 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
+  Building2,
   ExternalLink,
-  Eye,
   HeartHandshake,
+  Landmark,
   Quote,
-  Target,
+  Sparkles,
+  Users,
 } from "lucide-react";
 import type { PageBlock, PageContent } from "@/types";
 import VisionMissionView from "@/components/pages/VisionMissionView";
+import { MotionReveal, StyledList } from "@/components/pages/InnerPagePrimitives";
 
 /** Fix common UTF-8/Win-1252 mojibake from scraped HTML without altering wording */
 function cleanText(text: string): string {
@@ -294,83 +296,177 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
 
     return (
       <div className="space-y-10">
-        {/* Top Overview Split: Text + Sticky Campus Image */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="h-6 w-1.5 rounded-full bg-[#eb1f22]" />
-              <h2 className="text-2xl font-extrabold text-[#08387f] sm:text-[28px]">
-                About SEACET
-              </h2>
-            </div>
-            {aboutSeacetParas.map((p, idx) => (
-              <p
-                key={idx}
-                className="text-[15px] leading-[1.75] text-slate-700"
-              >
-                {p}
-              </p>
-            ))}
-          </div>
+        {/* Top Overview Split: Animated Narrative Cards + Sticky Full-Size Campus Image */}
+        <MotionReveal>
+          <div className="relative overflow-x-clip rounded-3xl border border-[#08387f]/20 bg-gradient-to-br from-[#f1f6fe] via-white to-[#fff5f6] p-6 shadow-sm sm:p-8">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                    style={{
+                      backgroundImage:
+                        "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                    }}
+                  />
+                  <div className="relative z-10 flex items-center gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                      <Building2 className="h-5 w-5" />
+                    </span>
+                    <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                      About SEACET
+                    </h2>
+                  </div>
+                </div>
 
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-md">
-              <img
-                src={campusImg}
-                alt="S.E.A. College of Engineering & Technology Campus"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="border-t border-slate-100 bg-white px-4 py-3 text-xs font-bold text-[#08387f]">
-                S.E.A. College of Engineering &amp; Technology &bull; Bengaluru
+                <div className="space-y-3">
+                  {aboutSeacetParas.map((p, idx) => {
+                    const isNavy = idx % 2 === 0;
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex items-start gap-3.5 rounded-2xl border p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-sm ${
+                          isNavy
+                            ? "border-[#08387f]/18 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#eef4fc] to-white"
+                            : "border-[#eb1f22]/18 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff3f4] to-white"
+                        }`}
+                      >
+                        <span
+                          className={`mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-black text-white ${
+                            isNavy ? "bg-[#08387f]" : "bg-[#eb1f22]"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <p className="text-[15px] leading-[1.75] text-slate-700">
+                          {p}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:sticky lg:top-28 lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border-2 border-white bg-white p-1.5 shadow-lg">
+                  <img
+                    src={campusImg}
+                    alt="S.E.A. College of Engineering & Technology Campus"
+                    className="h-auto w-full rounded-xl object-contain"
+                  />
+                  <div className="mt-1.5 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08387f] to-[#a31d21] px-4 py-2.5 text-xs font-bold text-white">
+                    <span>S.E.A. College of Engineering &amp; Technology</span>
+                    <span className="text-red-100">Bengaluru</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </MotionReveal>
 
-        {/* About Trust Card */}
+        {/* About Trust Visual Card with Nano Banana Artwork */}
         {aboutTrustParas.length > 0 && (
-          <div className="rounded-2xl border border-[#08387f]/15 bg-gradient-to-br from-slate-50 to-blue-50/40 p-6 sm:p-8">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-6 w-1.5 rounded-full bg-[#08387f]" />
-              <h2 className="text-2xl font-extrabold text-[#08387f]">
-                About Trust
-              </h2>
+          <MotionReveal>
+            <div className="space-y-4">
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+                <div
+                  className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                  style={{
+                    backgroundImage:
+                      "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                  }}
+                />
+                <div className="relative z-10 flex items-center gap-3.5">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                    <Landmark className="h-5 w-5" />
+                  </span>
+                  <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                    About Trust
+                  </h2>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+                <div className="space-y-3 lg:col-span-8">
+                  {aboutTrustParas.map((p, idx) => {
+                    const isNavy = idx % 2 === 0;
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex items-start gap-3.5 rounded-2xl border p-4 shadow-2xs sm:p-5 ${
+                          isNavy
+                            ? "border-[#08387f]/18 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#f3f7fe] to-white"
+                            : "border-[#eb1f22]/18 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff5f6] to-white"
+                        }`}
+                      >
+                        <span
+                          className={`mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white ${
+                            isNavy ? "bg-[#08387f]" : "bg-[#eb1f22]"
+                          }`}
+                        >
+                          <HeartHandshake className="h-3.5 w-3.5" />
+                        </span>
+                        <p className="text-[15px] leading-[1.75] text-slate-700">
+                          {p}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-col justify-between rounded-2xl border border-[#08387f]/20 bg-gradient-to-br from-[#eef4fc] via-white to-[#fdf2f3] p-6 shadow-sm lg:col-span-4">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#08387f]/10 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#08387f]">
+                    <Sparkles className="h-3 w-3 text-[#eb1f22]" />
+                    South East Asian Education Trust
+                  </span>
+                  <div className="my-4 flex flex-1 items-center justify-center">
+                    <img
+                      src="/assets/images/illustrations/campus-excellence.png"
+                      alt="S.E.A. Education Trust Legacy"
+                      loading="lazy"
+                      className="max-h-52 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="border-t border-slate-200/80 pt-3 text-center text-xs font-extrabold uppercase tracking-wider text-[#08387f]">
+                    Empowering Generations Since Inception
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="space-y-3">
-              {aboutTrustParas.map((p, idx) => (
-                <p
-                  key={idx}
-                  className="text-[15px] leading-[1.75] text-slate-700"
-                >
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
+          </MotionReveal>
         )}
 
-        {/* Key Highlights Even 2-Column Grid */}
+        {/* Key Highlights Animated 2-Column Alternating Navy & Crimson Cards */}
         {highlights.length > 0 && (
-          <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-6 w-1.5 rounded-full bg-[#eb1f22]" />
-              <h2 className="text-2xl font-extrabold text-[#08387f]">
-                Key Highlights
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {highlights.map((item, idx) => (
+          <div className="space-y-4">
+            <MotionReveal>
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
                 <div
-                  key={idx}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 transition-colors hover:border-[#08387f]/30 hover:bg-white"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#eb1f22]" />
-                  <span className="text-sm font-medium leading-relaxed text-slate-700">
-                    {item}
+                  className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                  style={{
+                    backgroundImage:
+                      "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                      <Award className="h-5 w-5" />
+                    </span>
+                    <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                      Key Highlights
+                    </h2>
+                  </div>
+                  <span className="hidden rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold text-red-100 sm:inline-block">
+                    {highlights.length} Institutional Strengths
                   </span>
                 </div>
-              ))}
-            </div>
+              </div>
+            </MotionReveal>
+            <StyledList
+              variant="checklist"
+              items={highlights.map((text) => ({ text }))}
+            />
           </div>
         )}
       </div>
@@ -487,21 +583,35 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
         {/* Right Message Body */}
         <div className="space-y-4 lg:col-span-8">
           {greeting && (
-            <p className="text-base font-bold text-[#eb1f22]">{greeting}</p>
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#eb1f22]/10 px-4 py-1.5 text-sm font-extrabold text-[#eb1f22]">
+              <Sparkles className="h-4 w-4" />
+              <span>{greeting}</span>
+            </div>
           )}
 
           {bodyParagraphs.length > 0 &&
             (bodyParagraphs[0].startsWith("“") ||
               bodyParagraphs[0].startsWith('"')) && (
-              <blockquote className="flex items-start gap-3.5 rounded-2xl border-l-4 border-[#08387f] bg-slate-50 p-5">
-                <Quote className="mt-0.5 h-6 w-6 shrink-0 text-[#eb1f22]" />
-                <p className="text-base font-semibold italic leading-relaxed text-[#08387f]">
-                  {bodyParagraphs[0]}
-                </p>
-              </blockquote>
+              <MotionReveal>
+                <blockquote className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] p-6 text-white shadow-md">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                    style={{
+                      backgroundImage:
+                        "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                    }}
+                  />
+                  <div className="relative z-10 flex items-start gap-3.5">
+                    <Quote className="mt-0.5 h-6 w-6 shrink-0 text-[#ff6b6d]" />
+                    <p className="text-base font-semibold italic leading-relaxed text-white">
+                      {bodyParagraphs[0]}
+                    </p>
+                  </div>
+                </blockquote>
+              </MotionReveal>
             )}
 
-          <div className="space-y-4 text-[15px] leading-[1.8] text-slate-700">
+          <div className="space-y-3 text-[15px] leading-[1.8] text-slate-700">
             {bodyParagraphs
               .slice(
                 bodyParagraphs[0]?.startsWith("“") ||
@@ -509,15 +619,31 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
                   ? 1
                   : 0
               )
-              .map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
+              .map((p, idx) => {
+                const isNavy = idx % 2 === 0;
+                return (
+                  <MotionReveal key={idx} delay={Math.min(idx * 0.04, 0.2)}>
+                    <p
+                      className={`rounded-2xl border p-4 shadow-2xs sm:p-5 ${
+                        isNavy
+                          ? "border-[#08387f]/15 border-l-4 border-l-[#08387f] bg-gradient-to-r from-[#f3f7fe] to-white"
+                          : "border-[#eb1f22]/15 border-l-4 border-l-[#eb1f22] bg-gradient-to-r from-[#fff5f6] to-white"
+                      }`}
+                    >
+                      {p}
+                    </p>
+                  </MotionReveal>
+                );
+              })}
           </div>
 
           {signoff && (
-            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/80 px-5 py-4 text-sm font-bold text-[#08387f]">
-              {signoff}
-            </div>
+            <MotionReveal>
+              <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[#08387f]/20 bg-gradient-to-r from-[#08387f] to-[#a31d21] px-6 py-4 text-sm font-extrabold text-white shadow-sm">
+                <Award className="h-5 w-5 shrink-0 text-red-200" />
+                <span>{signoff}</span>
+              </div>
+            </MotionReveal>
           )}
         </div>
       </div>
@@ -675,13 +801,25 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
         </div>
 
         {/* Complete Governing Council Members Table */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="h-6 w-1.5 rounded-full bg-[#eb1f22]" />
-            <h2 className="text-2xl font-extrabold text-[#08387f]">
-              Governing Council Members
-            </h2>
-          </div>
+        <MotionReveal>
+          <div className="space-y-4">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] px-5 py-4 text-white shadow-md sm:px-6">
+              <div
+                className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+                style={{
+                  backgroundImage:
+                    "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+                }}
+              />
+              <div className="relative z-10 flex items-center gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                  <Users className="h-5 w-5" />
+                </span>
+                <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  Governing Council Members
+                </h2>
+              </div>
+            </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#08387f]/25 bg-white shadow-sm">
             <table className="w-full border-collapse text-left text-sm">
@@ -728,7 +866,8 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
               </tbody>
             </table>
           </div>
-        </div>
+          </div>
+        </MotionReveal>
       </div>
     );
   }
@@ -754,23 +893,34 @@ export default function AboutUsPageView({ page }: { page: PageContent }) {
 
     return (
       <div className="space-y-8">
-        <div className="flex flex-col gap-2 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="h-6 w-1.5 rounded-full bg-[#eb1f22]" />
-              <h2 className="text-2xl font-extrabold text-[#08387f] sm:text-3xl">
-                S.E.A. Group of Institutions
-              </h2>
+        <MotionReveal>
+          <div className="relative flex flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#061326] via-[#08387f] to-[#a31d21] p-6 text-white shadow-md sm:flex-row sm:items-center sm:justify-between">
+            <div
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen"
+              style={{
+                backgroundImage:
+                  "url('/assets/images/illustrations/inner-banner-mesh.jpg')",
+              }}
+            />
+            <div className="relative z-10 flex items-start gap-3.5 sm:items-center">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-xs">
+                <Building2 className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  S.E.A. Group of Institutions
+                </h2>
+                <p className="mt-0.5 text-sm text-blue-100">
+                  Explore our sister institutions across school, pre-university,
+                  engineering, nursing, law, education, and degree programmes.
+                </p>
+              </div>
             </div>
-            <p className="mt-1.5 text-sm text-slate-600">
-              Explore our sister institutions across school, pre-university,
-              engineering, nursing, law, education, and degree programmes.
-            </p>
+            <span className="relative z-10 inline-flex w-fit shrink-0 items-center rounded-full bg-[#eb1f22] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+              {institutions.length} Institutions
+            </span>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full bg-[#fdf2f2] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#eb1f22]">
-            {institutions.length} Institutions
-          </span>
-        </div>
+        </MotionReveal>
 
         <div className="mx-auto grid max-w-[1140px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {institutions.map((inst) => (
