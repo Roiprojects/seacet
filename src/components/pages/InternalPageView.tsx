@@ -9,6 +9,7 @@ import BlockRenderer from "@/components/pages/BlockRenderer";
 import AboutUsPageView from "@/components/pages/AboutUsPageView";
 import PlacementOverviewView from "@/components/pages/PlacementOverviewView";
 import PlacementTrainingView from "@/components/pages/PlacementTrainingView";
+import PlacementStatisticsView from "@/components/pages/PlacementStatisticsView";
 import NssPageView from "@/components/pages/NssPageView";
 import AcademicsExtraView, {
   type AcademicsExtraEntry,
@@ -265,6 +266,12 @@ export default function InternalPageView({ page }: { page: PageContent }) {
             <div className="p-5 sm:p-8 lg:p-10">
               {page.slug === "placement-overview" ? (
                 <PlacementOverviewView />
+              ) : page.slug === "placement-statistics" ? (
+                <PlacementStatisticsView
+                  pdfMissing={missingDocsSet.has(
+                    "/assets/mandatory-documents/PLACEMENT-STATISTICS-2023.pdf"
+                  )}
+                />
               ) : page.slug === "nss" ? (
                 <NssPageView />
               ) : page.slug === "placement-training" ? (
