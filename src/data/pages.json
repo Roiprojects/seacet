@@ -61300,7 +61300,7 @@
             "links": [
               {
                 "label": "Industrial collaboration",
-                "href": "#",
+                "href": "/industrial-collaboration",
                 "isPdf": false,
                 "external": false
               }
@@ -61311,7 +61311,7 @@
             "links": [
               {
                 "label": "Placement Brochure",
-                "href": "#",
+                "href": "/placement-brochure",
                 "isPdf": false,
                 "external": false
               }
@@ -61322,7 +61322,7 @@
             "links": [
               {
                 "label": "Photos",
-                "href": "#",
+                "href": "/placement-photos",
                 "isPdf": false,
                 "external": false
               }
@@ -61333,7 +61333,7 @@
             "links": [
               {
                 "label": "Contact",
-                "href": "#",
+                "href": "/placement-contact",
                 "isPdf": false,
                 "external": false
               }

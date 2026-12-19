@@ -47,7 +47,10 @@ function InlineLinkBadge({
       (link.label || "").trim()
     );
 
-  if (isPlaceholderHref || ((link.isPdf || link.href.toLowerCase().endsWith(".pdf")) && isMissing)) {
+  if (
+    isPlaceholderHref &&
+    (link.isPdf || isActionButtonLabel)
+  ) {
     return (
       <a
         href="#"
@@ -55,6 +58,34 @@ function InlineLinkBadge({
       >
         <Eye className="h-3.5 w-3.5" />
         <span>{link.label || "Download"}</span>
+      </a>
+    );
+  }
+
+  if (
+    !isPlaceholderHref &&
+    (link.isPdf || link.href.toLowerCase().endsWith(".pdf")) &&
+    isMissing
+  ) {
+    return (
+      <a
+        href="#"
+        className="my-0.5 inline-flex items-center gap-1.5 rounded-lg bg-[#eb1f22] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#08387f]"
+      >
+        <Eye className="h-3.5 w-3.5" />
+        <span>{link.label || "Download"}</span>
+      </a>
+    );
+  }
+
+  if (isPlaceholderHref) {
+    return (
+      <a
+        href="#"
+        className="inline-flex items-center gap-1.5 font-bold text-[#08387f] transition-colors hover:text-[#eb1f22]"
+      >
+        <span>{link.label}</span>
+        <ChevronRight className="h-3.5 w-3.5 text-[#eb1f22]" />
       </a>
     );
   }
@@ -97,9 +128,10 @@ function InlineLinkBadge({
   return (
     <Link
       href={link.href}
-      className="font-semibold text-[#08387f] underline underline-offset-2 transition-colors hover:text-[#eb1f22]"
+      className="inline-flex items-center gap-1.5 font-bold text-[#08387f] transition-colors hover:text-[#eb1f22]"
     >
-      {link.label}
+      <span>{link.label}</span>
+      <ChevronRight className="h-3.5 w-3.5 text-[#eb1f22]" />
     </Link>
   );
 }
@@ -532,7 +564,7 @@ function groupBlocksForAlignment(
       const headingText = next.type === "heading" ? next.text : "";
       const isVisionMissionPair =
         curr.items[0].src.includes("/icons/") ||
-        /vision|mission|core values/i.test(headingText);
+        /vision|mission|core values|objectives/i.test(headingText);
       const body: PageBlock[] = [];
       let j = next.type === "heading" ? i + 2 : i + 1;
       while (
@@ -544,7 +576,7 @@ function groupBlocksForAlignment(
           (!isVisionMissionPair &&
             blocks[j].type === "heading" &&
             (blocks[j] as Extract<PageBlock, { type: "heading" }>).level >= 3 &&
-            !/program.*outcome|program.*educational|program.*specific|\b(po|peo|pso)s?\b/i.test(
+            !/program.*outcome|program.*educational|program.*specific|\b(po|peo|pso)s?\b|quick\s*links|related|downloads|resources/i.test(
               (blocks[j] as Extract<PageBlock, { type: "heading" }>).text
             )))
       ) {
@@ -1664,20 +1696,9 @@ export default function BlockRenderer({
                         }
                         if (b.type === "list") {
                           return (
-                            <ul
-                              key={bi}
-                              className="space-y-2 text-left"
-                            >
-                              {b.items.map((it, li) => (
-                                <li
-                                  key={li}
-                                  className="flex items-start gap-2.5"
-                                >
-                                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
-                                  <span>{it.text}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            <div key={bi} className="text-left">
+                              {renderStyledList(b, block.heading)}
+                            </div>
                           );
                         }
                         return null;
@@ -1772,17 +1793,9 @@ export default function BlockRenderer({
                       }
                       if (b.type === "list") {
                         return (
-                          <ul key={bi} className="space-y-2">
-                            {b.items.map((it, li) => (
-                              <li
-                                key={li}
-                                className="flex items-start gap-2.5"
-                              >
-                                <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#eb1f22]" />
-                                <span>{it.text}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          <div key={bi}>
+                            {renderStyledList(b, block.heading)}
+                          </div>
                         );
                       }
                       return null;

@@ -297,27 +297,31 @@ export function StyledList({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.32, delay: Math.min(idx * 0.04, 0.2) }}
-              className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${
+              className={`flex items-center justify-between gap-3 rounded-2xl border p-4 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${
                 isNavy
                   ? "border-[#08387f]/20 bg-gradient-to-br from-[#f3f7fe] to-white hover:border-[#08387f]/45"
                   : "border-[#eb1f22]/20 bg-gradient-to-br from-[#fff5f6] to-white hover:border-[#eb1f22]/45"
               }`}
             >
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${
+                  className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-2xs ${
                     isNavy ? "bg-[#08387f]" : "bg-[#eb1f22]"
                   }`}
                 >
                   <FileText className="h-4 w-4" />
                 </span>
-                {it.text && (
+                {it.text ? (
                   <p className="text-sm font-bold leading-snug text-[#08387f]">
                     {it.text}
                   </p>
+                ) : (
+                  it.badge && <div className="min-w-0 text-sm">{it.badge}</div>
                 )}
               </div>
-              {it.badge && <div className="flex flex-wrap gap-2">{it.badge}</div>}
+              {it.text && it.badge && (
+                <div className="flex shrink-0 flex-wrap gap-2">{it.badge}</div>
+              )}
             </motion.div>
           );
         })}
